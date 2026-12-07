@@ -1,325 +1,380 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saida & Deschanel — 5 Juin 2027</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saïda &amp; Deschanel — Notre Mariage · 5 Juin 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand-logo" aria-label="Accueil Saïda & Deschanel">
+        <span class="brand-letter">S</span><span class="brand-amp">&amp;</span><span class="brand-letter">D</span>
+      </a>
 
-    <!-- NAVIGATION -->
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="#accueil" class="logo">S<span>&</span>D</a>
-            <button class="menu-toggle" aria-label="Ouvrir le menu">
-                <span></span><span></span><span></span>
-            </button>
-            <nav class="nav-links">
-                <a href="#accueil">Accueil</a>
-                <a href="#histoire">Notre Histoire</a>
-                <a href="#mariage">Le Mariage</a>
-                <a href="#programme">Programme</a>
-                <a href="#infos">Infos Pratiques</a>
-                <a href="#faq">FAQ</a>
-                <a href="#rsvp" class="nav-cta">RSVP</a>
-            </nav>
-        </div>
-    </header>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#accueil">ACCUEIL</a>
+        <a href="#notre-histoire">NOTRE HISTOIRE</a>
+        <a href="#le-mariage">LE MARIAGE</a>
+        <a href="#programme">PROGRAMME</a>
+        <a href="#infos-pratiques">INFOS PRATIQUES</a>
+        <a href="#faq">FAQ</a>
+        <a href="#rsvp" class="btn-nav-rsvp">RSVP</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- HERO SECTION -->
-    <section id="accueil" class="hero">
-        <div class="hero-bg">
-            <img src="assets/photos/chateau-vaugrigneuse-lieu-chic-boheme-champetre-mariages-seminaires-essonne-ile-de-france-639w.jpg" alt="Château de Vaugrigneuse">
-            <div class="hero-overlay"></div>
-        </div>
-
-        <!-- Éléments graphiques flottants au scroll -->
-        <img src="assets/feuillages/06_Front_Palmier.png" alt="" class="decor decor-top-right parallax" data-speed="-0.15">
-        <img src="assets/formes/05_Demi_Cercle_Fuchsia.svg" alt="" class="decor decor-bottom-left">
-        <img src="assets/fleurs/01_Hibiscus_Fuchsia.png" alt="" class="decor decor-hero-flower parallax" data-speed="0.1">
-
-        <div class="hero-content reveal">
-            <p class="subtitle-caps">NOTRE MARIAGE</p>
-            <h1 class="main-title">Saida <span class="ampersand">&</span> Deschanel</h1>
-            <p class="wedding-date">5 JUIN 2027</p>
-            <p class="intro-quote">
-                « Après quelques années, deux enfants, nous avons décidé de nous marier. Nous serions ravis de célébrer ça avec vous sous les couleurs d'un coucher de soleil ♡ »
-            </p>
-        </div>
+  <main>
+    <!-- HERO / ACCUEIL -->
+    <section id="accueil" class="hero-section">
+      <div class="container hero-inner">
+        <p class="hero-kicker">NOTRE MARIAGE</p>
+        <h1 class="hero-title">
+          Saïda <span class="hero-amp">&amp;</span> Deschanel
+        </h1>
+        <p class="hero-date">5 JUIN 2027</p>
+        <blockquote class="hero-quote">
+          « Après quelques années, deux enfants, nous avons décidé de nous marier. Nous serions ravis de célébrer ça avec vous sous les couleurs d'un coucher de soleil ♡ »
+        </blockquote>
+      </div>
     </section>
 
     <!-- COMPTE À REBOURS -->
-    <section class="countdown-section">
-        <div class="container reveal">
-            <div id="countdown" class="countdown-grid">
-                <div class="time-box">
-                    <span id="days">000</span>
-                    <small>JOURS</small>
-                </div>
-                <div class="time-sep"></div>
-                <div class="time-box">
-                    <span id="hours">00</span>
-                    <small>HEURES</small>
-                </div>
-                <div class="time-sep"></div>
-                <div class="time-box">
-                    <span id="minutes">00</span>
-                    <small>MINUTES</small>
-                </div>
-                <div class="time-sep"></div>
-                <div class="time-box">
-                    <span id="seconds">00</span>
-                    <small>SECONDES</small>
-                </div>
-            </div>
-            <a href="#rsvp" class="btn-primary">CONFIRMER MA PRÉSENCE →</a>
+    <section class="countdown-section" aria-label="Compte à rebours avant le mariage">
+      <div class="container countdown-inner">
+        <div class="countdown-grid" id="countdown" data-target="2027-06-05T14:00:00+02:00">
+          <div class="countdown-item">
+            <span class="countdown-value" id="days">000</span>
+            <span class="countdown-label">JOURS</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">|</span>
+          <div class="countdown-item">
+            <span class="countdown-value" id="hours">00</span>
+            <span class="countdown-label">HEURES</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">|</span>
+          <div class="countdown-item">
+            <span class="countdown-value" id="minutes">00</span>
+            <span class="countdown-label">MINUTES</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">|</span>
+          <div class="countdown-item">
+            <span class="countdown-value" id="seconds">00</span>
+            <span class="countdown-label">SECONDES</span>
+          </div>
         </div>
+
+        <a href="#rsvp" class="btn-primary">CONFIRMER MA PRÉSENCE →</a>
+      </div>
     </section>
 
-    <!-- NOTRE HISTOIRE -->
-    <section id="histoire" class="story-section">
-        <img src="assets/feuillages/05_Palmier_Arque.png" alt="" class="decor decor-story-right reveal-right">
-        <img src="assets/formes/06_Demi_Cercle_Orange.svg" alt="" class="decor decor-story-left">
-
-        <div class="container split-grid">
-            <div class="story-image-wrapper reveal-left">
-                <div class="arch-frame">
-                    <img src="assets/photos/IMG_20211118_204356.jpg" alt="Saida et Deschanel">
-                </div>
-                <img src="assets/fleurs/03_Hibiscus_Corail.png" alt="" class="flower-badge">
-            </div>
-
-            <div class="story-text reveal">
-                <span class="signature-accent">Depuis 2010</span>
-                <h2 class="section-title">Notre histoire</h2>
-                <p>
-                    En 2010, nos chemins se croisent sur les bancs de l'école. À l'époque, personne n'aurait parié que cette rencontre nous mènerait jusqu'ici… et nous non plus !
-                </p>
-                <p>
-                    Il faudra attendre une dizaine d'années pour que notre histoire commence. Depuis, nous avançons ensemble, avec une belle famille que nous construisons jour après jour.
-                </p>
-                <p class="highlight-chapter">5 juin 2027 : prochain chapitre.</p>
-            </div>
+    <!-- NOTRE HISTOIRE (Photo à gauche sans arche, texte à droite) -->
+    <section id="notre-histoire" class="story-section reveal-on-scroll">
+      <div class="container story-grid">
+        <div class="story-media">
+          <div class="photo-card">
+            <img
+              src="assets/photos/photo_illu.jpg"
+              alt="Saïda et Deschanel"
+              class="photo-card__img photo-card__img--couple"
+            />
+          </div>
+          <img
+            src="assets/fleurs/03_Hibiscus_Corail.png"
+            alt=""
+            aria-hidden="true"
+            class="decor-hibiscus story-hibiscus reveal-on-scroll"
+          />
         </div>
+
+        <div class="story-content">
+          <span class="eyebrow-script">Depuis 2010</span>
+          <h2 class="section-heading">Notre histoire</h2>
+          <p>
+            En 2010, nos chemins se croisent sur les bancs de l'école. À l'époque, personne n'aurait parié que cette rencontre nous mènerait jusqu'ici… et nous non plus !
+          </p>
+          <p>
+            Il faudra attendre une dizaine d'année pour que notre histoire commence. Depuis, nous avançons ensemble, avec une belle famille que nous construisons jour après jour.
+          </p>
+          <p class="story-next-chapter">5 juin 2027 : prochain chapitre.</p>
+        </div>
+      </div>
+
+      <img
+        src="assets/feuillages/01_Monstera.png"
+        alt=""
+        aria-hidden="true"
+        class="decor-leaf story-leaf-right reveal-on-scroll"
+      />
     </section>
 
-    <!-- LE MARIAGE (LIEUX & INFOS CLÉS) -->
-    <section id="mariage" class="wedding-info-section">
-        <div class="container split-grid reverse-mobile">
-            <div class="wedding-details reveal">
-                <h2 class="section-title">Le mariage</h2>
-                <div class="key-facts">
-                    <div class="fact-item">
-                        <img src="assets/pictos/10_Date.svg" alt="Date" class="picto">
-                        <div>
-                            <strong>Samedi 5 juin 2027</strong>
-                            <span>À partir de 14h00</span>
-                        </div>
-                    </div>
-                    <div class="fact-item">
-                        <img src="assets/pictos/09_Localisation.svg" alt="Lieu" class="picto">
-                        <div>
-                            <strong>Mairie de Saint-Chéron</strong>
-                            <span>Puis Château de Vaugrigneuse (91)</span>
-                        </div>
-                    </div>
-                </div>
-                <img src="assets/ornements/02_Separateur_Hibiscus_Lineaire.svg" alt="" class="linear-divider">
-            </div>
+    <!-- LE MARIAGE -->
+    <section id="le-mariage" class="wedding-section reveal-on-scroll">
+      <div class="container wedding-grid">
+        <div class="wedding-details">
+          <h2 class="section-heading">Le mariage</h2>
 
-            <div class="venue-image-wrapper reveal-right">
-                <div class="arch-horizontal">
-                    <img src="assets/photos/chateau-vaugrigneuse-3543814393c5-639x395.jpg" alt="Château de Vaugrigneuse">
-                </div>
-                <img src="assets/fleurs/02_Hibiscus_Orange.png" alt="" class="flower-venue">
+          <div class="detail-row">
+            <img
+              src="assets/pictos/10_Date.jpg"
+              alt="Date"
+              class="detail-picto"
+            />
+            <div>
+              <h3 class="detail-title">Samedi 5 juin 2027</h3>
+              <p class="detail-sub">À partir de 14h00</p>
             </div>
+          </div>
+
+          <div class="detail-row">
+            <img
+              src="assets/pictos/06_Transport.jpg"
+              alt="Lieu"
+              class="detail-picto"
+            />
+            <div>
+              <h3 class="detail-title">Mairie de Saint-Chéron</h3>
+              <p class="detail-sub">Puis Château de Vaugrigneuse (91)</p>
+            </div>
+          </div>
         </div>
+
+        <div class="wedding-media">
+          <div class="photo-card">
+            <img
+              src="assets/photos/chateau-vaugrigneuse-lieu-chic-boheme-champetre-mariages-seminaires-essonne-ile-de-france-639w.jpg"
+              alt="Château de Vaugrigneuse"
+              class="photo-card__img"
+            />
+          </div>
+          <img
+            src="assets/fleurs/02_Hibiscus_Orange.png"
+            alt=""
+            aria-hidden="true"
+            class="decor-hibiscus wedding-hibiscus reveal-on-scroll"
+          />
+        </div>
+      </div>
     </section>
 
-    <!-- LE PROGRAMME -->
-    <section id="programme" class="program-section">
-        <img src="assets/feuillages/10_Oiseau_Paradis.png" alt="" class="decor decor-prog-left reveal-left">
-        <img src="assets/formes/07_Forme_Organique_Corail.svg" alt="" class="decor decor-prog-right">
+    <!-- PROGRAMME -->
+    <section id="programme" class="program-section reveal-on-scroll">
+      <div class="container">
+        <h2 class="section-heading section-heading--center">Le programme</h2>
 
-        <div class="container">
-            <h2 class="section-title center reveal">Le programme</h2>
-            <div class="timeline-grid">
-                <div class="timeline-card reveal" style="--delay: 0.1s">
-                    <div class="picto-circle">
-                        <img src="assets/pictos/01_Ceremonie.svg" alt="Cérémonie Civile">
-                    </div>
-                    <span class="time">14h00</span>
-                    <h3>Le Oui</h3>
-                    <p class="place">Mairie de Saint-Chéron</p>
-                    <p class="desc">Le grand moment est arrivé ! Retrouvons-nous pour le passage officiel devant le maire et le début des festivités.</p>
-                </div>
-
-                <div class="timeline-card reveal" style="--delay: 0.2s">
-                    <div class="picto-circle">
-                        <img src="assets/pictos/01_Ceremonie.svg" alt="Cérémonie Laïque">
-                    </div>
-                    <span class="time">16h00</span>
-                    <h3>L'Émotion</h3>
-                    <p class="place">Château de Vaugrigneuse</p>
-                    <p class="desc">Rejoignez-nous dans le parc du château pour une cérémonie intime, entourée de nos proches, de rires et de quelques larmes de joie.</p>
-                </div>
-
-                <div class="timeline-card reveal" style="--delay: 0.3s">
-                    <div class="picto-circle">
-                        <img src="assets/pictos/08_RSVP.svg" alt="Photos">
-                    </div>
-                    <span class="time">17h00</span>
-                    <h3>Les Souvenirs</h3>
-                    <p class="place">Château de Vaugrigneuse</p>
-                    <p class="desc">Un moment pour immortaliser cette journée ensemble ! Sortez vos plus beaux sourires pour les photos de groupe et de famille.</p>
-                </div>
-
-                <div class="timeline-card reveal" style="--delay: 0.4s">
-                    <div class="picto-circle">
-                        <img src="assets/pictos/02_Cocktail.svg" alt="Cocktail">
-                    </div>
-                    <span class="time">17h30</span>
-                    <h3>Le Toast</h3>
-                    <p class="place">Château de Vaugrigneuse</p>
-                    <p class="desc">Place aux rafraîchissements, aux bulles et aux bouchées gourmandes pour célébrer nos premiers pas de mariés.</p>
-                </div>
-
-                <div class="timeline-card reveal" style="--delay: 0.5s">
-                    <div class="picto-circle">
-                        <img src="assets/pictos/03_Diner.svg" alt="Repas">
-                    </div>
-                    <span class="time">20h00</span>
-                    <h3>Le Festin</h3>
-                    <p class="place">Château de Vaugrigneuse</p>
-                    <p class="desc">Passez à table pour partager un délicieux dîner fait de partage, de surprises et de convivialité.</p>
-                </div>
-
-                <div class="timeline-card reveal" style="--delay: 0.6s">
-                    <div class="picto-circle">
-                        <img src="assets/pictos/04_Soiree_Danse.svg" alt="Soirée">
-                    </div>
-                    <span class="time">22h00</span>
-                    <h3>La Fête</h3>
-                    <p class="place">Château de Vaugrigneuse</p>
-                    <p class="desc">Ouverture du bal et piste de danse enflammée ! Sortez vos meilleures chaussures pour faire la fête jusqu'au bout de la nuit.</p>
-                </div>
+        <div class="program-grid">
+          <article class="program-card">
+            <div class="program-picto-wrap">
+              <img src="assets/pictos/01_Ceremonie.jpg" alt="Cérémonie civile" />
             </div>
+            <p class="program-time">14h00</p>
+            <h3 class="program-title">Le Oui</h3>
+            <p class="program-place">MAIRIE DE SAINT-CHÉRON</p>
+            <p class="program-desc">
+              Le grand moment est arrivé ! Retrouvons-nous pour le passage officiel devant le maire et le début des festivités.
+            </p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-picto-wrap">
+              <img src="assets/pictos/01_Ceremonie.jpg" alt="Cérémonie laïque" />
+            </div>
+            <p class="program-time">16h00</p>
+            <h3 class="program-title">L'Émotion</h3>
+            <p class="program-place">CHÂTEAU DE VAUGRIGNEUSE</p>
+            <p class="program-desc">
+              Rejoignez-nous dans le parc du château pour une cérémonie intime, entourée de nos proches, de rires et de quelques larmes de joie.
+            </p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-picto-wrap">
+              <img src="assets/pictos/12_Contact.jpg" alt="Photos de groupe" />
+            </div>
+            <p class="program-time">17h00</p>
+            <h3 class="program-title">Les Souvenirs</h3>
+            <p class="program-place">CHÂTEAU DE VAUGRIGNEUSE</p>
+            <p class="program-desc">
+              Un moment pour immortaliser cette journée ensemble ! Sortez vos plus beaux sourires pour les photos de groupe et de famille.
+            </p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-picto-wrap">
+              <img src="assets/pictos/02_Cocktail.jpg" alt="Cocktail" />
+            </div>
+            <p class="program-time">17h30</p>
+            <h3 class="program-title">Le Toast</h3>
+            <p class="program-place">CHÂTEAU DE VAUGRIGNEUSE</p>
+            <p class="program-desc">
+              Place aux rafraîchissements, aux bulles et aux bouchées gourmandes pour célébrer nos premiers pas de mariés.
+            </p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-picto-wrap">
+              <img src="assets/pictos/03_Diner.jpg" alt="Repas" />
+            </div>
+            <p class="program-time">20h00</p>
+            <h3 class="program-title">Le Festin</h3>
+            <p class="program-place">CHÂTEAU DE VAUGRIGNEUSE</p>
+            <p class="program-desc">
+              Passez à table pour partager un délicieux dîner fait de partage, de surprises et de convivialité.
+            </p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-picto-wrap">
+              <img src="assets/pictos/04_Soiree_Danse.jpg" alt="Soirée" />
+            </div>
+            <p class="program-time">22h00</p>
+            <h3 class="program-title">La Fête</h3>
+            <p class="program-place">CHÂTEAU DE VAUGRIGNEUSE</p>
+            <p class="program-desc">
+              Ouverture du bal et piste de danse enflammée ! Sortez vos meilleures chaussures pour faire la fête jusqu'au bout de la nuit.
+            </p>
+          </article>
         </div>
+      </div>
     </section>
 
-    <!-- INFOS PRATIQUES : LOGEMENT & DRESSCODE -->
-    <section id="infos" class="infos-section">
-        <img src="assets/feuillages/01_Monstera.png" alt="" class="decor decor-infos-right reveal-right">
+    <!-- INFOS PRATIQUES -->
+    <section id="infos-pratiques" class="info-section reveal-on-scroll">
+      <div class="container">
+        <h2 class="section-heading section-heading--center">Infos pratiques</h2>
 
-        <div class="container">
-            <h2 class="section-title center reveal">Infos pratiques</h2>
-
-            <div class="infos-grid">
-                <!-- DRESS CODE -->
-                <div class="info-card dresscode-card reveal">
-                    <h3>Dress Code : Coucher de soleil</h3>
-                    <p>
-                        Pour accompagner l’ambiance, nous vous invitons à jouer le jeu avec nous : <strong>rose, orange, vert olive et beige</strong>. Une couleur, deux couleurs ou les quatre ! En total look ou par petites touches. Faites-vous plaisir !
-                    </p>
-                    <div class="palette-dots">
-                        <span class="dot" style="background-color: #A30D4D;" title="Fuchsia"></span>
-                        <span class="dot" style="background-color: #FA655E;" title="Corail"></span>
-                        <span class="dot" style="background-color: #F58A20;" title="Orange"></span>
-                        <span class="dot" style="background-color: #3F4D0A;" title="Vert olive"></span>
-                        <span class="dot" style="background-color: #E9BD91;" title="Beige sable"></span>
-                    </div>
-                </div>
-
-                <!-- LOGEMENTS -->
-                <div class="info-card lodging-card reveal">
-                    <div class="card-header">
-                        <img src="assets/pictos/05_Hebergement.svg" alt="Hébergement" class="picto">
-                        <h3>Où dormir ?</h3>
-                    </div>
-                    <p>Quelques gîtes et chambres d'hôtes se trouvent autour du domaine :</p>
-                    <ul class="lodging-list">
-                        <li>
-                            <strong>Maison L&A</strong> (Angervilliers)
-                            <a href="https://www.google.com/maps/search/?api=1&query=21+Avenue+de+la+Jousserie,+91470+Angervilliers" target="_blank" rel="noopener">Voir sur la carte →</a>
-                        </li>
-                        <li>
-                            <strong>La Villa Rochette</strong> (Forges-les-Bains)
-                            <a href="https://www.google.com/maps/search/?api=1&query=13+Rue+d%27Adelaiau,+91470+Forges-les-Bains" target="_blank" rel="noopener">Voir sur la carte →</a>
-                        </li>
-                        <li>
-                            <strong>L'Auberge 91530</strong> (Le Val-Saint-Germain)
-                            <a href="https://www.google.com/maps/search/?api=1&query=1+Route+de+Vaugrigneuse,+91530+Le+Val-Saint-Germain" target="_blank" rel="noopener">Voir sur la carte →</a>
-                        </li>
-                        <li>
-                            <strong>Le Logis d’Arnières</strong>
-                            <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x47e42d09ea0bf557:0x8e949229ec1e40ca" target="_blank" rel="noopener">Voir sur la carte →</a>
-                        </li>
-                    </ul>
-                </div>
+        <div class="info-grid">
+          <article class="info-card">
+            <h3 class="info-card-title">Dress Code : Coucher de soleil</h3>
+            <p class="info-card-text">
+              Pour accompagner l'ambiance, nous vous invitons à jouer le jeu avec nous : <strong>rose, orange, vert olive et beige</strong>. Une couleur, deux couleurs ou les quatre ! En total look ou par petites touches. Faites-vous plaisir !
+            </p>
+            <div class="swatches" aria-label="Palette couleurs dress code">
+              <span class="swatch swatch--fuchsia" title="Fuchsia"></span>
+              <span class="swatch swatch--coral" title="Corail"></span>
+              <span class="swatch swatch--orange" title="Orange"></span>
+              <span class="swatch swatch--olive" title="Vert olive"></span>
+              <span class="swatch swatch--beige" title="Beige"></span>
             </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-header">
+              <img src="assets/pictos/05_Hebergement..jpg" alt="Hébergement" class="info-picto" />
+              <h3 class="info-card-title">Où dormir ?</h3>
+            </div>
+            <p class="info-card-text">
+              Quelques gîtes et chambres d'hôtes se trouvent autour du domaine. N'hésitez pas à vous renseigner auprès de nous pour connaître les adresses !
+            </p>
+            <ul class="lodging-list">
+              <li>
+                <span><strong>Maison L&amp;A</strong> (Angervilliers)</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=21+Avenue+de+la+Jousserie,+91470+Angervilliers" target="_blank" rel="noopener noreferrer">Voir sur la carte →</a>
+              </li>
+              <li>
+                <span><strong>La Villa Rochette</strong> (Forges-les-Bains)</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=13+Rue+d%27Adelaiau,+91470+Forges-les-Bains" target="_blank" rel="noopener noreferrer">Voir sur la carte →</a>
+              </li>
+              <li>
+                <span><strong>L'Auberge 91530</strong> (Le Val-Saint-Germain)</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=1+Route+de+Vaugrigneuse,+91530+Le+Val-Saint-Germain" target="_blank" rel="noopener noreferrer">Voir sur la carte →</a>
+              </li>
+              <li>
+                <span><strong>Le Logis d'Arnières</strong></span>
+                <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x47e42d09ea0bf557:0x8e949229ec1e40ca" target="_blank" rel="noopener noreferrer">Voir sur la carte →</a>
+              </li>
+            </ul>
+          </article>
         </div>
+      </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="faq-section">
-        <div class="container narrow">
-            <h2 class="section-title center reveal">Questions fréquentes</h2>
-            <div class="accordion reveal">
-                <div class="accordion-item">
-                    <button class="accordion-header">À quelle heure dois-je arriver ? <span>+</span></button>
-                    <div class="accordion-body">
-                        <p>La cérémonie civile débute à 14h00 à la Mairie de Saint-Chéron (Parc des Tourelles), puis nous nous retrouverons au Château de Vaugrigneuse à 16h00 pour la cérémonie laïque et la suite des festivités.</p>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header">Dois-je choisir mon menu ? <span>+</span></button>
-                    <div class="accordion-body">
-                        <p>Oui ! Vous pourrez choisir votre entrée et votre plat directement lors de votre confirmation de présence (RSVP).</p>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header">Les enfants sont-ils les bienvenus ? <span>+</span></button>
-                    <div class="accordion-body">
-                        <p>Absolument ! Pour vous permettre de profiter de la cérémonie et festoyer l'esprit léger (notamment avec la présence d'un étang sur le domaine), nous prévoyons de faire appel à une nounou. Une participation sera demandée aux parents intéressés : pensez à nous l'indiquer lors de votre réponse !</p>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header">Où puis-je dormir ? <span>+</span></button>
-                    <div class="accordion-body">
-                        <p>Quelques gîtes et chambres d'hôtes se trouvent à proximité du château (listés juste au-dessus). N'hésitez pas à nous contacter si vous avez besoin de conseils supplémentaires.</p>
-                    </div>
-                </div>
+    <section id="faq" class="faq-section reveal-on-scroll">
+      <div class="container faq-container">
+        <h2 class="section-heading section-heading--center">Questions fréquentes</h2>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>À quelle heure dois-je arriver ?</span>
+              <span class="faq-icon" aria-hidden="true">×</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                La cérémonie civile débute à 14h30 au Parc des Tourelles à Saint-Chéron, puis nous nous retrouverons au Château de Vaugrigneuse pour poursuivre les festivités.
+              </p>
             </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Dois-je choisir mon menu ?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Oui. Vous pourrez choisir votre entrée et votre plat directement lors de votre RSVP.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Les enfants sont-ils les bienvenus ?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Absolument ! Pour vous permettre de profiter de la cérémonie et festoyer l'esprit léger (notamment avec la présence d'un étang sur le domaine), nous prévoyons de faire appel à une nounou. Une participation sera demandée aux parents intéressés : pensez à nous l'indiquer lors de votre réponse !
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Où puis-je dormir ?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Quelques gîtes et chambres d'hôtes se trouvent à proximité du château. N'hésitez pas à nous demander pour connaître les options disponibles.
+              </p>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- RSVP BANNER -->
+    <!-- RSVP -->
     <section id="rsvp" class="rsvp-section">
-        <img src="assets/formes/06_Demi_Cercle_Orange.svg" alt="" class="decor rsvp-shape-right">
-        <img src="assets/fleurs/04_Hibiscus_Ivoire.png" alt="" class="decor rsvp-flower-left reveal-left">
-
-        <div class="container center reveal">
-            <h2 class="rsvp-title">RSVP</h2>
-            <p class="rsvp-subtitle">SEREZ-VOUS DES NÔTRES ?</p>
-            <p class="rsvp-text">Merci de nous confirmer votre présence ainsi que vos choix de menu avant le 1er avril 2027.</p>
-            <!-- Remplace le "#" ci-dessous par le lien de ton formulaire Tally / Google Forms -->
-            <a href="#" target="_blank" class="btn-ivory">JE CONFIRME MA PRÉSENCE →</a>
-        </div>
+      <div class="container rsvp-inner">
+        <h2 class="rsvp-title">RSVP</h2>
+        <p class="rsvp-kicker">SEREZ-VOUS DES NÔTRES ?</p>
+        <p class="rsvp-text">
+          Merci de nous confirmer votre présence ainsi que vos choix de menu avant le 1er avril 2027.
+        </p>
+        <a href="#rsvp" class="btn-rsvp-light" id="rsvpCta">JE CONFIRME MA PRÉSENCE →</a>
+      </div>
     </section>
+  </main>
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="container center">
-            <p class="footer-monogram">Saida & Deschanel</p>
-            <p class="footer-date">5 Juin 2027 • Saint-Chéron & Château de Vaugrigneuse</p>
-        </div>
-    </footer>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-script">Saïda &amp; Deschanel</p>
+      <p class="footer-meta">5 Juin 2027 · Saint-Chéron &amp; Château de Vaugrigneuse</p>
+    </div>
+  </footer>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
