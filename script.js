@@ -1,83 +1,120 @@
-document.addEventListener("DOMContentLoaded", () => {
-    // 1. MENU MOBILE
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector(".nav-links");
+// 1. COMPTE À REBOURS JUSQU'AU 5 JUIN 2027 À 14H00
+const weddingDate = new Date('2027-06-05T14:00:00').getTime();
 
-    menuToggle.addEventListener("click", () => {
-        navLinks.classList.toggle("open");
-    });
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
 
-    navLinks.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => navLinks.classList.remove("open"));
-    });
+  const daysEl = document.getElementById('days');
+  const hoursEl = document.getElementById('hours');
+  const minutesEl = document.getElementById('minutes');
+  const secondsEl = document.getElementById('seconds');
 
-    // 2. COMPTE À REBOURS (5 Juin 2027 à 14h00)
-    const weddingDate = new Date("June 5, 2027 14:00:00").getTime();
+  if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
 
-    function updateCountdown() {
-        const now = new Date().getTime();
-        const distance = weddingDate - now;
+  if (distance <= 0) {
+    daysEl.textContent = '000';
+    hoursEl.textContent = '00';
+    minutesEl.textContent = '00';
+    secondsEl.textContent = '00';
+    return;
+  }
 
-        if (distance < 0) return;
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  daysEl.textContent = String(days).padStart(3, '0');
+  hoursEl.textContent = String(hours).padStart(2, '0');
+  minutesEl.textContent = String(minutes).padStart(2, '0');
+  secondsEl.textContent = String(seconds).padStart(2, '0');
+}
 
-        document.getElementById("days").textContent = String(days).padStart(3, "0");
-        document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-        document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-        document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// 2. HEADER TRANSPARENT PUIS IVOIRE AU SCROLL + MENU MOBILE
+const navbar = document.getElementById('navbar');
+const navBrandText = document.getElementById('nav-brand-text');
+const navLinks = document.getElementById('nav-links');
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileLinks = document.querySelectorAll('.mobile-link');
+
+function handleScrollNavbar() {
+  if (!navbar) return;
+  if (window.scrollY > 40) {
+    navbar.classList.add('bg-ivoire/95', 'backdrop-blur-md', 'shadow-sm', 'py-3', 'border-b', 'border-sable/60');
+    navbar.classList.remove('py-4');
+    if (navBrandText) {
+      navBrandText.classList.remove('text-ivoire');
+      navBrandText.classList.add('text-olive');
     }
+    if (navLinks) {
+      navLinks.classList.remove('text-ivoire/95');
+      navLinks.classList.add('text-olive');
+    }
+  } else {
+    navbar.classList.remove('bg-ivoire/95', 'backdrop-blur-md', 'shadow-sm', 'py-3', 'border-b', 'border-sable/60');
+    navbar.classList.add('py-4');
+    if (navBrandText) {
+      navBrandText.classList.add('text-ivoire');
+      navBrandText.classList.remove('text-olive');
+    }
+    if (navLinks) {
+      navLinks.classList.add('text-ivoire/95');
+      navLinks.classList.remove('text-olive');
+    }
+  }
+}
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+window.addEventListener('scroll', handleScrollNavbar);
+handleScrollNavbar();
 
-    // 3. ANIMATIONS D'APPARITION AU SCROLL (Intersection Observer)
-    const observerOptions = {
-        threshold: 0.15,
-        rootMargin: "0px 0px -40px 0px"
-    };
+if (mobileMenuBtn && mobileMenu) {
+  mobileMenuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+}
 
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll(".reveal, .reveal-left, .reveal-right").forEach(el => {
-        revealObserver.observe(el);
-    });
-
-    // 4. EFFET PARALLAXE LÉGER SUR LES ILLUSTRATIONS AU SCROLL
-    const parallaxElements = document.querySelectorAll(".parallax");
-    window.addEventListener("scroll", () => {
-        const scrollY = window.scrollY;
-        parallaxElements.forEach(el => {
-            const speed = parseFloat(el.dataset.speed) || 0.1;
-            el.style.transform = `translateY(${scrollY * speed}px)`;
-        });
-    }, { passive: true });
-
-    // 5. ACCORDÉON FAQ
-    document.querySelectorAll(".accordion-header").forEach(button => {
-        button.addEventListener("click", () => {
-            const item = button.parentElement;
-            const body = item.querySelector(".accordion-body");
-            const isActive = item.classList.contains("active");
-
-            document.querySelectorAll(".accordion-item").forEach(i => {
-                i.classList.remove("active");
-                i.querySelector(".accordion-body").style.maxHeight = null;
-            });
-
-            if (!isActive) {
-                item.classList.add("active");
-                body.style.maxHeight = body.scrollHeight + "px";
-            }
-        });
-    });
+mobileLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    if (mobileMenu) mobileMenu.classList.add('hidden');
+  });
 });
+
+// 3. NAVIGATION RAPIDE SUR LES CARTES LOGEMENT
+const lodgingTrack = document.getElementById('lodging-track');
+const prevLodgingBtn = document.getElementById('prev-lodging');
+const nextLodgingBtn = document.getElementById('next-lodging');
+
+if (lodgingTrack && prevLodgingBtn && nextLodgingBtn) {
+  nextLodgingBtn.addEventListener('click', () => {
+    lodgingTrack.appendChild(lodgingTrack.firstElementChild);
+  });
+
+  prevLodgingBtn.addEventListener('click', () => {
+    lodgingTrack.prepend(lodgingTrack.lastElementChild);
+  });
+}
+
+// 4. GESTION DU FORMULAIRE RSVP
+const rsvpForm = document.getElementById('rsvp-form');
+const rsvpConfirmation = document.getElementById('rsvp-confirmation');
+
+if (rsvpForm && rsvpConfirmation) {
+  rsvpForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const formData = new FormData(rsvpForm);
+    const name = formData.get('guestName') || 'Invité';
+    const attendance = formData.get('attendance') === 'oui' ? 'confirmé votre présence' : 'indiqué votre absence';
+
+    rsvpConfirmation.classList.remove('hidden');
+    rsvpConfirmation.innerHTML = `
+      Merci <strong>${name}</strong> ! Votre réponse a bien été enregistrée (vous avez <strong>${attendance}</strong>).
+      Pour collecter automatiquement les réponses en ligne sur GitHub Pages, vous pouvez connecter ce formulaire à un service gratuit comme <strong>Formspree</strong> ou <strong>Google Apps Script</strong>.
+    `;
+    rsvpForm.reset();
+  });
+}
