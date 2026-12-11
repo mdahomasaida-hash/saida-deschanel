@@ -1,380 +1,720 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saïda &amp; Deschanel — Notre Mariage · 5 Juin 2027</title>
+  <title>Saïda &amp; Deschanel — 5 Juin 2027 • Château de Vaugrigneuse</title>
+  <link rel="icon" type="image/png" href="assets/favicon_saida_deschanel.png" />
+
+  <!-- Polices Google Fonts de la DA -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fuchsia: '#A30D4D',
+            corail: '#FA655E',
+            orange: '#F58A20',
+            sable: '#E9BD91',
+            ivoire: '#F7F1E7',
+            olive: '#3F4D0A',
+            or: '#C99A4B',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Feuille de style dédiée -->
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-  <!-- NAVIGATION -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#accueil" class="brand-logo" aria-label="Accueil Saïda & Deschanel">
-        <span class="brand-letter">S</span><span class="brand-amp">&amp;</span><span class="brand-letter">D</span>
+
+<body class="bg-ivoire text-olive font-sans antialiased selection:bg-corail/25 selection:text-fuchsia">
+
+  <!-- NAVIGATION FIXE -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 py-4">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <a href="#accueil" class="flex items-center gap-3 group">
+        <img
+          src="assets/favicon_saida_deschanel.png"
+          alt="Logo S&D Saïda et Deschanel"
+          class="w-10 h-10 rounded-full object-cover border border-or/70 shadow-sm"
+        />
+        <span id="nav-brand-text" class="font-serif text-xl sm:text-2xl tracking-wide font-semibold text-ivoire transition-colors">
+          Saïda &amp; Deschanel
+        </span>
       </a>
 
-      <nav class="main-nav" aria-label="Navigation principale">
-        <a href="#accueil">ACCUEIL</a>
-        <a href="#notre-histoire">NOTRE HISTOIRE</a>
-        <a href="#le-mariage">LE MARIAGE</a>
-        <a href="#programme">PROGRAMME</a>
-        <a href="#infos-pratiques">INFOS PRATIQUES</a>
-        <a href="#faq">FAQ</a>
-        <a href="#rsvp" class="btn-nav-rsvp">RSVP</a>
+      <nav id="nav-links" class="hidden md:flex items-center gap-6 lg:gap-8 text-xs uppercase tracking-[0.18em] font-medium text-ivoire/95">
+        <a href="#histoire" class="hover:text-orange transition-colors">Notre Histoire</a>
+        <a href="#programme" class="hover:text-orange transition-colors">Programme</a>
+        <a href="#logement" class="hover:text-orange transition-colors">Hébergements</a>
+        <a href="#dresscode" class="hover:text-orange transition-colors">Dress Code</a>
+        <a href="#faq" class="hover:text-orange transition-colors">FAQ</a>
+        <a
+          href="#rsvp"
+          class="px-5 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail transition-all shadow-md font-semibold"
+        >
+          RSVP
+        </a>
       </nav>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Ouvrir le menu"
+        class="md:hidden p-2 rounded-lg bg-ivoire/90 text-olive shadow"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivoire/98 backdrop-blur-md border-b border-sable px-6 py-5 space-y-3 text-sm font-medium text-olive shadow-lg">
+      <a href="#histoire" class="mobile-link block py-1.5 hover:text-fuchsia">Notre Histoire</a>
+      <a href="#programme" class="mobile-link block py-1.5 hover:text-fuchsia">Programme</a>
+      <a href="#logement" class="mobile-link block py-1.5 hover:text-fuchsia">Hébergements</a>
+      <a href="#dresscode" class="mobile-link block py-1.5 hover:text-fuchsia">Dress Code</a>
+      <a href="#faq" class="mobile-link block py-1.5 hover:text-fuchsia">FAQ</a>
+      <a href="#rsvp" class="mobile-link inline-block mt-2 px-5 py-2.5 rounded-full bg-fuchsia text-ivoire font-semibold">
+        Confirmer ma présence (RSVP)
+      </a>
     </div>
   </header>
 
-  <main>
-    <!-- HERO / ACCUEIL -->
-    <section id="accueil" class="hero-section">
-      <div class="container hero-inner">
-        <p class="hero-kicker">NOTRE MARIAGE</p>
-        <h1 class="hero-title">
-          Saïda <span class="hero-amp">&amp;</span> Deschanel
-        </h1>
-        <p class="hero-date">5 JUIN 2027</p>
-        <blockquote class="hero-quote">
-          « Après quelques années, deux enfants, nous avons décidé de nous marier. Nous serions ravis de célébrer ça avec vous sous les couleurs d'un coucher de soleil ♡ »
-        </blockquote>
-      </div>
-    </section>
+  <!-- 1. HERO PLEIN ÉCRAN SUR LA PHOTO DU CHÂTEAU -->
+  <section id="accueil" class="relative min-h-screen w-full flex items-center justify-center overflow-hidden pt-16">
+    <!-- Photo plein écran du Château -->
+    <img
+      src="assets/photos/chateau-vaugrigneus.png"
+      alt="Château de Vaugrigneuse — Lieu de réception du mariage de Saïda et Deschanel"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+    />
 
-    <!-- COMPTE À REBOURS -->
-    <section class="countdown-section" aria-label="Compte à rebours avant le mariage">
-      <div class="container countdown-inner">
-        <div class="countdown-grid" id="countdown" data-target="2027-06-05T14:00:00+02:00">
-          <div class="countdown-item">
-            <span class="countdown-value" id="days">000</span>
-            <span class="countdown-label">JOURS</span>
-          </div>
-          <span class="countdown-sep" aria-hidden="true">|</span>
-          <div class="countdown-item">
-            <span class="countdown-value" id="hours">00</span>
-            <span class="countdown-label">HEURES</span>
-          </div>
-          <span class="countdown-sep" aria-hidden="true">|</span>
-          <div class="countdown-item">
-            <span class="countdown-value" id="minutes">00</span>
-            <span class="countdown-label">MINUTES</span>
-          </div>
-          <span class="countdown-sep" aria-hidden="true">|</span>
-          <div class="countdown-item">
-            <span class="countdown-value" id="seconds">00</span>
-            <span class="countdown-label">SECONDES</span>
-          </div>
+    <!-- Voile dégradé élégant pour assurer la lisibilité -->
+    <div class="hero-overlay absolute inset-0"></div>
+
+    <!-- Formes géométriques d'angle issues du dossier formes -->
+    <img
+      src="assets/formes/05_Demi_Cercle_Fuchsia.svg"
+      alt=""
+      aria-hidden="true"
+      class="hidden sm:block pointer-events-none absolute -bottom-10 -left-10 w-44 md:w-56 opacity-85 z-10"
+    />
+    <img
+      src="assets/formes/06_Demi_Cercle_Orange.svg"
+      alt=""
+      aria-hidden="true"
+      class="hidden sm:block pointer-events-none absolute bottom-12 -left-12 w-32 md:w-40 opacity-85 z-10"
+    />
+
+    <!-- Effet floral sur le côté droit (Hibiscus & Feuillage) -->
+    <div class="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 z-10 flex flex-col items-end pr-1 sm:pr-4 select-none">
+      <div class="relative w-36 sm:w-52 md:w-64 h-64 sm:h-80 md:h-96">
+        <img
+          src="assets/feuillages/05_Palmier_Arque.jpg"
+          alt=""
+          aria-hidden="true"
+          class="absolute right-2 top-4 w-28 sm:w-40 md:w-48 h-44 sm:h-60 object-cover rounded-t-full opacity-75 mix-blend-screen"
+        />
+        <img
+          src="assets/fleurs/01_Hibiscus_fushia.png"
+          alt=""
+          aria-hidden="true"
+          class="floral-sway absolute right-1 top-10 w-24 sm:w-36 md:w-44 drop-shadow-xl"
+        />
+        <img
+          src="assets/fleurs/02_Hibiscus_Orange.png"
+          alt=""
+          aria-hidden="true"
+          class="floral-sway-delayed absolute right-8 bottom-8 w-20 sm:w-28 md:w-36 drop-shadow-lg"
+        />
+        <img
+          src="assets/feuillages/03_Feuille_Banane.png"
+          alt=""
+          aria-hidden="true"
+          class="absolute right-0 bottom-0 w-24 sm:w-32 md:w-40 opacity-90 drop-shadow-md"
+        />
+      </div>
+    </div>
+
+    <!-- Contenu textuel centré sur l'image -->
+    <div class="relative z-20 max-w-4xl mx-auto px-5 sm:px-8 py-12 text-center text-ivoire">
+      <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-sable font-medium mb-3">
+        5 Juin 2027 • Château de Vaugrigneuse
+      </p>
+
+      <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight leading-[1.02] drop-shadow-md">
+        Saïda &amp; Deschanel
+      </h1>
+
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-serif italic text-xl sm:text-2xl md:text-3xl text-ivoire/95">
+        <span>5 juin 2027</span>
+        <span class="text-orange not-italic">•</span>
+        <span>Château de Vaugrigneuse</span>
+      </div>
+
+      <p class="mt-6 max-w-2xl mx-auto text-sm sm:text-base md:text-lg leading-relaxed text-ivoire/95 font-light drop-shadow-sm">
+        « Après quelques années réussies et deux enfants, nous avons décidé de nous marier. Nous serions ravis de célébrer ça avec vous sous les couleurs d'un couché de soleil ♡ »
+      </p>
+
+      <!-- Compte à rebours en temps réel -->
+      <div id="countdown" class="mt-8 grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto">
+        <div class="countdown-box rounded-2xl py-3 px-2 sm:py-4 sm:px-3">
+          <span id="days" class="font-serif text-2xl sm:text-4xl md:text-5xl font-semibold block text-ivoire">000</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-sable">Jours</span>
         </div>
-
-        <a href="#rsvp" class="btn-primary">CONFIRMER MA PRÉSENCE →</a>
+        <div class="countdown-box rounded-2xl py-3 px-2 sm:py-4 sm:px-3">
+          <span id="hours" class="font-serif text-2xl sm:text-4xl md:text-5xl font-semibold block text-ivoire">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-sable">Heures</span>
+        </div>
+        <div class="countdown-box rounded-2xl py-3 px-2 sm:py-4 sm:px-3">
+          <span id="minutes" class="font-serif text-2xl sm:text-4xl md:text-5xl font-semibold block text-ivoire">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-sable">Minutes</span>
+        </div>
+        <div class="countdown-box rounded-2xl py-3 px-2 sm:py-4 sm:px-3">
+          <span id="seconds" class="font-serif text-2xl sm:text-4xl md:text-5xl font-semibold block text-ivoire">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-sable">Secondes</span>
+        </div>
       </div>
-    </section>
 
-    <!-- NOTRE HISTOIRE (Photo à gauche sans arche, texte à droite) -->
-    <section id="notre-histoire" class="story-section reveal-on-scroll">
-      <div class="container story-grid">
-        <div class="story-media">
-          <div class="photo-card">
-            <img
-              src="assets/photos/photo_illu.jpg"
-              alt="Saïda et Deschanel"
-              class="photo-card__img photo-card__img--couple"
-            />
-          </div>
+      <!-- Boutons CTA colorés -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="#rsvp"
+          class="px-7 py-3.5 rounded-full bg-fuchsia hover:bg-corail text-ivoire text-xs sm:text-sm uppercase tracking-[0.16em] font-semibold shadow-lg transition-all transform hover:-translate-y-0.5"
+        >
+          Confirmer ma présence
+        </a>
+        <a
+          href="#programme"
+          class="px-7 py-3.5 rounded-full bg-orange hover:bg-sable hover:text-olive text-ivoire text-xs sm:text-sm uppercase tracking-[0.16em] font-semibold shadow-lg transition-all transform hover:-translate-y-0.5"
+        >
+          Découvrir le programme
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. NOTRE HISTOIRE (Photo horizontale + texte exact sans frise chronologique) -->
+  <section id="histoire" class="relative py-20 sm:py-28 px-5 sm:px-8 overflow-hidden">
+    <img
+      src="assets/ornements/04_Coin_Floral_Haut_Gauche.svg"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute top-6 left-4 w-24 sm:w-32 opacity-75"
+    />
+    <img
+      src="assets/ornements/05_Coin_Floral_Bas_Droit.svg"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute bottom-6 right-4 w-24 sm:w-32 opacity-75"
+    />
+
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <p class="text-xs uppercase tracking-[0.25em] text-corail font-semibold mb-2">Notre Histoire</p>
+        <h2 class="font-serif text-4xl sm:text-6xl text-olive font-normal">Une histoire qui s'écrit avec vous</h2>
+        <div class="mt-4 flex justify-center">
+          <img src="assets/ornements/02_Separateur_Hibiscus_Lineaire.svg" alt="" aria-hidden="true" class="h-6 opacity-85" />
+        </div>
+      </div>
+
+      <!-- Carte éditoriale avec photo horizontale -->
+      <div class="bg-sable/25 border border-or/40 rounded-[2rem] p-5 sm:p-8 md:p-10 shadow-sm">
+        <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border-2 border-or/60 shadow-md mb-8">
           <img
-            src="assets/fleurs/03_Hibiscus_Corail.png"
-            alt=""
-            aria-hidden="true"
-            class="decor-hibiscus story-hibiscus reveal-on-scroll"
+            src="assets/photos/photo_saida_deschanel.jpg"
+            alt="Saïda et Deschanel"
+            class="w-full h-full object-cover object-center"
           />
         </div>
 
-        <div class="story-content">
-          <span class="eyebrow-script">Depuis 2010</span>
-          <h2 class="section-heading">Notre histoire</h2>
+        <div class="max-w-3xl mx-auto text-center space-y-5 text-base sm:text-lg leading-relaxed text-olive/95">
           <p>
-            En 2010, nos chemins se croisent sur les bancs de l'école. À l'époque, personne n'aurait parié que cette rencontre nous mènerait jusqu'ici… et nous non plus !
+            En 2010, nos chemins se croisent sur les bancs de l'école. À l'époque, personne n'aurait parié que cette rencontre nous mènerait jusqu'ici… et nous non plus ! Il faudra attendre une dizaine d'années pour que notre histoire commence . Depuis, nous avançons ensemble, avec une belle famille que nous construisons jour après jour.
           </p>
-          <p>
-            Il faudra attendre une dizaine d'année pour que notre histoire commence. Depuis, nous avançons ensemble, avec une belle famille que nous construisons jour après jour.
+          <p class="font-serif italic text-2xl sm:text-3xl text-fuchsia pt-2">
+            5 juin 2027 : prochain chapitre.
           </p>
-          <p class="story-next-chapter">5 juin 2027 : prochain chapitre.</p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <img
-        src="assets/feuillages/01_Monstera.png"
-        alt=""
-        aria-hidden="true"
-        class="decor-leaf story-leaf-right reveal-on-scroll"
-      />
-    </section>
-
-    <!-- LE MARIAGE -->
-    <section id="le-mariage" class="wedding-section reveal-on-scroll">
-      <div class="container wedding-grid">
-        <div class="wedding-details">
-          <h2 class="section-heading">Le mariage</h2>
-
-          <div class="detail-row">
-            <img
-              src="assets/pictos/10_Date.jpg"
-              alt="Date"
-              class="detail-picto"
-            />
-            <div>
-              <h3 class="detail-title">Samedi 5 juin 2027</h3>
-              <p class="detail-sub">À partir de 14h00</p>
-            </div>
-          </div>
-
-          <div class="detail-row">
-            <img
-              src="assets/pictos/06_Transport.jpg"
-              alt="Lieu"
-              class="detail-picto"
-            />
-            <div>
-              <h3 class="detail-title">Mairie de Saint-Chéron</h3>
-              <p class="detail-sub">Puis Château de Vaugrigneuse (91)</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="wedding-media">
-          <div class="photo-card">
-            <img
-              src="assets/photos/chateau-vaugrigneuse-lieu-chic-boheme-champetre-mariages-seminaires-essonne-ile-de-france-639w.jpg"
-              alt="Château de Vaugrigneuse"
-              class="photo-card__img"
-            />
-          </div>
-          <img
-            src="assets/fleurs/02_Hibiscus_Orange.png"
-            alt=""
-            aria-hidden="true"
-            class="decor-hibiscus wedding-hibiscus reveal-on-scroll"
-          />
-        </div>
+  <!-- 3. PROGRAMME DE LA JOURNÉE (6 étapes avec arches colorées) -->
+  <section id="programme" class="relative py-20 sm:py-28 px-5 sm:px-8 bg-sable/20 border-y border-sable/60 overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs uppercase tracking-[0.25em] text-orange font-semibold mb-2">Le Programme</p>
+        <h2 class="font-serif text-4xl sm:text-6xl text-olive font-normal">Le déroulé du 5 juin 2027</h2>
+        <p class="mt-4 text-sm sm:text-base text-olive/85">
+          Six temps forts pour célébrer notre union, de la mairie de Saint-Chéron jusqu'au bout de la nuit au Château de Vaugrigneuse.
+        </p>
       </div>
-    </section>
 
-    <!-- PROGRAMME -->
-    <section id="programme" class="program-section reveal-on-scroll">
-      <div class="container">
-        <h2 class="section-heading section-heading--center">Le programme</h2>
-
-        <div class="program-grid">
-          <article class="program-card">
-            <div class="program-picto-wrap">
-              <img src="assets/pictos/01_Ceremonie.jpg" alt="Cérémonie civile" />
-            </div>
-            <p class="program-time">14h00</p>
-            <h3 class="program-title">Le Oui</h3>
-            <p class="program-place">MAIRIE DE SAINT-CHÉRON</p>
-            <p class="program-desc">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Étape 1 -->
+        <article class="arch-card bg-ivoire rounded-t-[130px] rounded-b-3xl p-7 pt-10 text-center border border-or/45 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-fuchsia/10 text-fuchsia text-[11px] font-semibold uppercase tracking-widest mb-3">
+              Étape 1 • 14h00
+            </span>
+            <h3 class="font-serif text-3xl text-olive font-semibold">Le Oui</h3>
+            <p class="text-xs uppercase tracking-[0.16em] text-corail font-semibold mt-1">
+              Cérémonie Civile • Mairie de Saint-Chéron
+            </p>
+            <p class="mt-4 text-sm leading-relaxed text-olive/90">
               Le grand moment est arrivé ! Retrouvons-nous pour le passage officiel devant le maire et le début des festivités.
             </p>
-          </article>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2 text-xs text-olive/75">
+            <img src="assets/pictos/10_Date.jpg" alt="" aria-hidden="true" class="w-6 h-6 rounded-full object-cover" />
+            <span>14h00 • Mairie de Saint-Chéron</span>
+          </div>
+        </article>
 
-          <article class="program-card">
-            <div class="program-picto-wrap">
-              <img src="assets/pictos/01_Ceremonie.jpg" alt="Cérémonie laïque" />
-            </div>
-            <p class="program-time">16h00</p>
-            <h3 class="program-title">L'Émotion</h3>
-            <p class="program-place">CHÂTEAU DE VAUGRIGNEUSE</p>
-            <p class="program-desc">
+        <!-- Étape 2 -->
+        <article class="arch-card bg-ivoire rounded-t-[130px] rounded-b-3xl p-7 pt-10 text-center border border-or/45 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-orange/15 text-orange text-[11px] font-semibold uppercase tracking-widest mb-3">
+              Étape 2 • 15h30
+            </span>
+            <h3 class="font-serif text-3xl text-olive font-semibold">L'Émotion</h3>
+            <p class="text-xs uppercase tracking-[0.16em] text-corail font-semibold mt-1">
+              Cérémonie Laïque • Château de Vaugrigneuse
+            </p>
+            <p class="mt-4 text-sm leading-relaxed text-olive/90">
               Rejoignez-nous dans le parc du château pour une cérémonie intime, entourée de nos proches, de rires et de quelques larmes de joie.
             </p>
-          </article>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2 text-xs text-olive/75">
+            <img src="assets/fleurs/01_Hibiscus_fushia.png" alt="" aria-hidden="true" class="w-6 h-6 object-contain" />
+            <span>15h30 • Château de Vaugrigneuse</span>
+          </div>
+        </article>
 
-          <article class="program-card">
-            <div class="program-picto-wrap">
-              <img src="assets/pictos/12_Contact.jpg" alt="Photos de groupe" />
-            </div>
-            <p class="program-time">17h00</p>
-            <h3 class="program-title">Les Souvenirs</h3>
-            <p class="program-place">CHÂTEAU DE VAUGRIGNEUSE</p>
-            <p class="program-desc">
+        <!-- Étape 3 -->
+        <article class="arch-card bg-ivoire rounded-t-[130px] rounded-b-3xl p-7 pt-10 text-center border border-or/45 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-corail/15 text-corail text-[11px] font-semibold uppercase tracking-widest mb-3">
+              Étape 3 • 16h30
+            </span>
+            <h3 class="font-serif text-3xl text-olive font-semibold">Les Souvenirs</h3>
+            <p class="text-xs uppercase tracking-[0.16em] text-corail font-semibold mt-1">
+              Photos • Château de Vaugrigneuse
+            </p>
+            <p class="mt-4 text-sm leading-relaxed text-olive/90">
               Un moment pour immortaliser cette journée ensemble ! Sortez vos plus beaux sourires pour les photos de groupe et de famille.
             </p>
-          </article>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2 text-xs text-olive/75">
+            <img src="assets/fleurs/03_Hibiscus_Corail.png" alt="" aria-hidden="true" class="w-6 h-6 object-contain" />
+            <span>16h30 • Château de Vaugrigneuse</span>
+          </div>
+        </article>
 
-          <article class="program-card">
-            <div class="program-picto-wrap">
-              <img src="assets/pictos/02_Cocktail.jpg" alt="Cocktail" />
-            </div>
-            <p class="program-time">17h30</p>
-            <h3 class="program-title">Le Toast</h3>
-            <p class="program-place">CHÂTEAU DE VAUGRIGNEUSE</p>
-            <p class="program-desc">
+        <!-- Étape 4 : Le Toast (texte exact demandé) -->
+        <article class="arch-card bg-ivoire rounded-t-[130px] rounded-b-3xl p-7 pt-10 text-center border border-or/45 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-orange/15 text-orange text-[11px] font-semibold uppercase tracking-widest mb-3">
+              Étape 4 • 17h00
+            </span>
+            <h3 class="font-serif text-3xl text-olive font-semibold">Le Toast</h3>
+            <p class="text-xs uppercase tracking-[0.16em] text-corail font-semibold mt-1">
+              Cocktail • Château de Vaugrigneuse
+            </p>
+            <p class="mt-4 text-sm leading-relaxed text-olive/90">
               Place aux rafraîchissements, aux bulles et aux bouchées gourmandes pour célébrer nos premiers pas de mariés.
             </p>
-          </article>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2 text-xs text-olive/75">
+            <img src="assets/pictos/02_Cocktail.jpg" alt="" aria-hidden="true" class="w-6 h-6 rounded-full object-cover" />
+            <span>17h00 • Château de Vaugrigneuse</span>
+          </div>
+        </article>
 
-          <article class="program-card">
-            <div class="program-picto-wrap">
-              <img src="assets/pictos/03_Diner.jpg" alt="Repas" />
-            </div>
-            <p class="program-time">20h00</p>
-            <h3 class="program-title">Le Festin</h3>
-            <p class="program-place">CHÂTEAU DE VAUGRIGNEUSE</p>
-            <p class="program-desc">
+        <!-- Étape 5 -->
+        <article class="arch-card bg-ivoire rounded-t-[130px] rounded-b-3xl p-7 pt-10 text-center border border-or/45 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-fuchsia/10 text-fuchsia text-[11px] font-semibold uppercase tracking-widest mb-3">
+              Étape 5 • 19h30
+            </span>
+            <h3 class="font-serif text-3xl text-olive font-semibold">Le Festin</h3>
+            <p class="text-xs uppercase tracking-[0.16em] text-corail font-semibold mt-1">
+              Repas • Château de Vaugrigneuse
+            </p>
+            <p class="mt-4 text-sm leading-relaxed text-olive/90">
               Passez à table pour partager un délicieux dîner fait de partage, de surprises et de convivialité.
             </p>
-          </article>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2 text-xs text-olive/75">
+            <img src="assets/pictos/03_Diner.jpg" alt="" aria-hidden="true" class="w-6 h-6 rounded-full object-cover" />
+            <span>19h30 • Château de Vaugrigneuse</span>
+          </div>
+        </article>
 
-          <article class="program-card">
-            <div class="program-picto-wrap">
-              <img src="assets/pictos/04_Soiree_Danse.jpg" alt="Soirée" />
-            </div>
-            <p class="program-time">22h00</p>
-            <h3 class="program-title">La Fête</h3>
-            <p class="program-place">CHÂTEAU DE VAUGRIGNEUSE</p>
-            <p class="program-desc">
+        <!-- Étape 6 -->
+        <article class="arch-card bg-ivoire rounded-t-[130px] rounded-b-3xl p-7 pt-10 text-center border border-or/45 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-olive/10 text-olive text-[11px] font-semibold uppercase tracking-widest mb-3">
+              Étape 6 • 22h00
+            </span>
+            <h3 class="font-serif text-3xl text-olive font-semibold">La Fête</h3>
+            <p class="text-xs uppercase tracking-[0.16em] text-corail font-semibold mt-1">
+              Soirée • Château de Vaugrigneuse
+            </p>
+            <p class="mt-4 text-sm leading-relaxed text-olive/90">
               Ouverture du bal et piste de danse enflammée ! Sortez vos meilleures chaussures pour faire la fête jusqu'au bout de la nuit.
             </p>
-          </article>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2 text-xs text-olive/75">
+            <img src="assets/pictos/04_Soiree_Danse.jpg" alt="" aria-hidden="true" class="w-6 h-6 rounded-full object-cover" />
+            <span>22h00 • Château de Vaugrigneuse</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HÉBERGEMENTS (Carrousel avec liens Google Maps) -->
+  <section id="logement" class="py-20 sm:py-28 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-fuchsia font-semibold mb-2">Logement</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-olive font-normal">Où dormir à proximité ?</h2>
+          <p class="mt-3 max-w-2xl text-sm sm:text-base text-olive/85">
+            Quelques gîtes et chambres d'hôtes se trouvent autour du domaine. N'hésitez pas à vous renseigner auprès de nous pour connaître les adresses !
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button
+            id="prev-lodging"
+            type="button"
+            aria-label="Hébergement précédent"
+            class="w-11 h-11 rounded-full border border-or bg-ivoire hover:bg-orange hover:text-ivoire hover:border-orange text-olive flex items-center justify-center transition-colors shadow-sm"
+          >
+            ←
+          </button>
+          <button
+            id="next-lodging"
+            type="button"
+            aria-label="Hébergement suivant"
+            class="w-11 h-11 rounded-full border border-or bg-ivoire hover:bg-orange hover:text-ivoire hover:border-orange text-olive flex items-center justify-center transition-colors shadow-sm"
+          >
+            →
+          </button>
         </div>
       </div>
-    </section>
 
-    <!-- INFOS PRATIQUES -->
-    <section id="infos-pratiques" class="info-section reveal-on-scroll">
-      <div class="container">
-        <h2 class="section-heading section-heading--center">Infos pratiques</h2>
-
-        <div class="info-grid">
-          <article class="info-card">
-            <h3 class="info-card-title">Dress Code : Coucher de soleil</h3>
-            <p class="info-card-text">
-              Pour accompagner l'ambiance, nous vous invitons à jouer le jeu avec nous : <strong>rose, orange, vert olive et beige</strong>. Une couleur, deux couleurs ou les quatre ! En total look ou par petites touches. Faites-vous plaisir !
-            </p>
-            <div class="swatches" aria-label="Palette couleurs dress code">
-              <span class="swatch swatch--fuchsia" title="Fuchsia"></span>
-              <span class="swatch swatch--coral" title="Corail"></span>
-              <span class="swatch swatch--orange" title="Orange"></span>
-              <span class="swatch swatch--olive" title="Vert olive"></span>
-              <span class="swatch swatch--beige" title="Beige"></span>
+      <div id="lodging-track" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="lodging-card bg-sable/20 border border-or/40 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs uppercase tracking-widest text-orange font-semibold">Angervilliers</span>
+              <img src="assets/pictos/05_Hebergement..jpg" alt="" aria-hidden="true" class="w-8 h-8 rounded-full object-cover" />
             </div>
-          </article>
+            <h3 class="font-serif text-2xl text-olive font-semibold">Maison L&amp;A</h3>
+            <p class="text-xs text-olive/75 mt-1">21 Avenue de la Jousserie, 91470 Angervilliers</p>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=21+Avenue+de+la+Jousserie,+91470+Angervilliers"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail text-xs uppercase tracking-wider font-semibold transition-colors"
+          >
+            Voir sur Google Maps
+          </a>
+        </div>
 
-          <article class="info-card">
-            <div class="info-card-header">
-              <img src="assets/pictos/05_Hebergement..jpg" alt="Hébergement" class="info-picto" />
-              <h3 class="info-card-title">Où dormir ?</h3>
+        <div class="lodging-card bg-sable/20 border border-or/40 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs uppercase tracking-widest text-orange font-semibold">Forges-les-Bains</span>
+              <img src="assets/pictos/05_Hebergement..jpg" alt="" aria-hidden="true" class="w-8 h-8 rounded-full object-cover" />
             </div>
-            <p class="info-card-text">
-              Quelques gîtes et chambres d'hôtes se trouvent autour du domaine. N'hésitez pas à vous renseigner auprès de nous pour connaître les adresses !
-            </p>
-            <ul class="lodging-list">
-              <li>
-                <span><strong>Maison L&amp;A</strong> (Angervilliers)</span>
-                <a href="https://www.google.com/maps/search/?api=1&query=21+Avenue+de+la+Jousserie,+91470+Angervilliers" target="_blank" rel="noopener noreferrer">Voir sur la carte →</a>
-              </li>
-              <li>
-                <span><strong>La Villa Rochette</strong> (Forges-les-Bains)</span>
-                <a href="https://www.google.com/maps/search/?api=1&query=13+Rue+d%27Adelaiau,+91470+Forges-les-Bains" target="_blank" rel="noopener noreferrer">Voir sur la carte →</a>
-              </li>
-              <li>
-                <span><strong>L'Auberge 91530</strong> (Le Val-Saint-Germain)</span>
-                <a href="https://www.google.com/maps/search/?api=1&query=1+Route+de+Vaugrigneuse,+91530+Le+Val-Saint-Germain" target="_blank" rel="noopener noreferrer">Voir sur la carte →</a>
-              </li>
-              <li>
-                <span><strong>Le Logis d'Arnières</strong></span>
-                <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x47e42d09ea0bf557:0x8e949229ec1e40ca" target="_blank" rel="noopener noreferrer">Voir sur la carte →</a>
-              </li>
-            </ul>
-          </article>
+            <h3 class="font-serif text-2xl text-olive font-semibold">La Villa Rochette</h3>
+            <p class="text-xs text-olive/75 mt-1">13 Rue d'Adelaiau, 91470 Forges-les-Bains</p>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=13+Rue+d%27Adelaiau,+91470+Forges-les-Bains"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail text-xs uppercase tracking-wider font-semibold transition-colors"
+          >
+            Voir sur Google Maps
+          </a>
+        </div>
+
+        <div class="lodging-card bg-sable/20 border border-or/40 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs uppercase tracking-widest text-orange font-semibold">Le Val-Saint-Germain</span>
+              <img src="assets/pictos/05_Hebergement..jpg" alt="" aria-hidden="true" class="w-8 h-8 rounded-full object-cover" />
+            </div>
+            <h3 class="font-serif text-2xl text-olive font-semibold">L'Auberge 91530</h3>
+            <p class="text-xs text-olive/75 mt-1">1 Route de Vaugrigneuse, 91530 Le Val-Saint-Germain</p>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=1+Route+de+Vaugrigneuse,+91530+Le+Val-Saint-Germain"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail text-xs uppercase tracking-wider font-semibold transition-colors"
+          >
+            Voir sur Google Maps
+          </a>
+        </div>
+
+        <div class="lodging-card bg-sable/20 border border-or/40 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs uppercase tracking-widest text-orange font-semibold">À proximité</span>
+              <img src="assets/pictos/05_Hebergement..jpg" alt="" aria-hidden="true" class="w-8 h-8 rounded-full object-cover" />
+            </div>
+            <h3 class="font-serif text-2xl text-olive font-semibold">Le logis d’Arnières</h3>
+            <p class="text-xs text-olive/75 mt-1">Maison d'hôtes aux alentours de Vaugrigneuse</p>
+          </div>
+          <a
+            href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x47e42d09ea0bf557:0x8e949229ec1e40ca?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail text-xs uppercase tracking-wider font-semibold transition-colors"
+          >
+            Voir sur Google Maps
+          </a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="faq-section reveal-on-scroll">
-      <div class="container faq-container">
-        <h2 class="section-heading section-heading--center">Questions fréquentes</h2>
+  <!-- 5. DRESS CODE : COUCHER DE SOLEIL -->
+  <section id="dresscode" class="py-20 sm:py-28 px-5 sm:px-8 bg-olive text-ivoire">
+    <div class="max-w-5xl mx-auto text-center">
+      <p class="text-xs uppercase tracking-[0.25em] text-sable font-semibold mb-2">Dress Code</p>
+      <h2 class="font-serif text-4xl sm:text-6xl font-normal">Thème : Couché de soleil</h2>
+      <p class="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-ivoire/90 leading-relaxed">
+        Pour accompagner l’ambiance, nous vous invitons à jouer le jeu avec nous. Rose, orange, vert olive et beige. Une couleur, deux couleurs ou les quatre ! En total look ou par petites touches. Faîtes vous plaisir !
+      </p>
 
-        <div class="faq-list">
-          <div class="faq-item is-open">
-            <button type="button" class="faq-question" aria-expanded="true">
-              <span>À quelle heure dois-je arriver ?</span>
-              <span class="faq-icon" aria-hidden="true">×</span>
-            </button>
-            <div class="faq-answer">
-              <p>
-                La cérémonie civile débute à 14h30 au Parc des Tourelles à Saint-Chéron, puis nous nous retrouverons au Château de Vaugrigneuse pour poursuivre les festivités.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Dois-je choisir mon menu ?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Oui. Vous pourrez choisir votre entrée et votre plat directement lors de votre RSVP.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Les enfants sont-ils les bienvenus ?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Absolument ! Pour vous permettre de profiter de la cérémonie et festoyer l'esprit léger (notamment avec la présence d'un étang sur le domaine), nous prévoyons de faire appel à une nounou. Une participation sera demandée aux parents intéressés : pensez à nous l'indiquer lors de votre réponse !
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Où puis-je dormir ?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Quelques gîtes et chambres d'hôtes se trouvent à proximité du château. N'hésitez pas à nous demander pour connaître les options disponibles.
-              </p>
-            </div>
-          </div>
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-5 max-w-3xl mx-auto">
+        <div class="rounded-3xl bg-ivoire/10 border border-ivoire/20 p-5">
+          <div class="w-14 h-14 mx-auto rounded-full bg-corail shadow-md mb-3"></div>
+          <p class="font-serif text-xl">Rose / Corail</p>
+          <span class="text-[11px] uppercase tracking-widest text-sable">#FA655E</span>
+        </div>
+        <div class="rounded-3xl bg-ivoire/10 border border-ivoire/20 p-5">
+          <div class="w-14 h-14 mx-auto rounded-full bg-orange shadow-md mb-3"></div>
+          <p class="font-serif text-xl">Orange</p>
+          <span class="text-[11px] uppercase tracking-widest text-sable">#F58A20</span>
+        </div>
+        <div class="rounded-3xl bg-ivoire/10 border border-ivoire/20 p-5">
+          <div class="w-14 h-14 mx-auto rounded-full bg-olive border-2 border-ivoire/50 shadow-md mb-3"></div>
+          <p class="font-serif text-xl">Vert olive</p>
+          <span class="text-[11px] uppercase tracking-widest text-sable">#3F4D0A</span>
+        </div>
+        <div class="rounded-3xl bg-ivoire/10 border border-ivoire/20 p-5">
+          <div class="w-14 h-14 mx-auto rounded-full bg-sable shadow-md mb-3"></div>
+          <p class="font-serif text-xl">Beige sable</p>
+          <span class="text-[11px] uppercase tracking-widest text-sable">#E9BD91</span>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- RSVP -->
-    <section id="rsvp" class="rsvp-section">
-      <div class="container rsvp-inner">
-        <h2 class="rsvp-title">RSVP</h2>
-        <p class="rsvp-kicker">SEREZ-VOUS DES NÔTRES ?</p>
-        <p class="rsvp-text">
-          Merci de nous confirmer votre présence ainsi que vos choix de menu avant le 1er avril 2027.
+  <!-- 6. FORMULAIRE RSVP INTERACTIF -->
+  <section id="rsvp" class="py-20 sm:py-28 px-5 sm:px-8">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="text-xs uppercase tracking-[0.25em] text-fuchsia font-semibold mb-2">Réponse souhaitée</p>
+        <h2 class="font-serif text-4xl sm:text-6xl text-olive font-normal">Confirmer votre présence</h2>
+        <p class="mt-3 text-sm sm:text-base text-olive/85">
+          Indiquez-nous votre venue, vos préférences et vos besoins (menu, allergies, garde d'enfants).
         </p>
-        <a href="#rsvp" class="btn-rsvp-light" id="rsvpCta">JE CONFIRME MA PRÉSENCE →</a>
       </div>
-    </section>
-  </main>
+
+      <form id="rsvp-form" class="bg-sable/25 border border-or/45 rounded-[2rem] p-6 sm:p-10 shadow-sm space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="guest-name" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+              Nom &amp; Prénom *
+            </label>
+            <input
+              id="guest-name"
+              name="guestName"
+              type="text"
+              required
+              placeholder="Ex. Camille Dupont"
+              class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
+            />
+          </div>
+          <div>
+            <label for="guest-email" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+              Adresse e-mail *
+            </label>
+            <input
+              id="guest-email"
+              name="guestEmail"
+              type="email"
+              required
+              placeholder="camille@exemple.fr"
+              class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="guest-attendance" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+              Présence *
+            </label>
+            <select
+              id="guest-attendance"
+              name="attendance"
+              required
+              class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
+            >
+              <option value="oui">Oui, avec grand plaisir !</option>
+              <option value="non">Malheureusement, nous ne pourrons pas venir</option>
+            </select>
+          </div>
+          <div>
+            <label for="guest-count" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+              Nombre de personnes
+            </label>
+            <input
+              id="guest-count"
+              name="guestsCount"
+              type="number"
+              min="1"
+              max="10"
+              value="2"
+              class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="guest-nanny" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+            Enfants / Garde avec nounou (participation demandée aux parents intéressés)
+          </label>
+          <select
+            id="guest-nanny"
+            name="nanny"
+            class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
+          >
+            <option value="non-concerne">Non concerné(e)</option>
+            <option value="oui-nounou">Oui, je souhaite réserver la garde avec nounou</option>
+            <option value="sans-nounou">Enfant(s) présent(s) sans service nounou</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="guest-notes" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+            Allergies, régimes alimentaires ou petit mot pour les mariés
+          </label>
+          <textarea
+            id="guest-notes"
+            name="notes"
+            rows="4"
+            placeholder="Précisez ici vos régimes spéciaux ou un message..."
+            class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-4 rounded-full bg-fuchsia hover:bg-corail text-ivoire text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold shadow-md transition-colors"
+        >
+          Envoyer ma réponse
+        </button>
+
+        <div id="rsvp-confirmation" class="hidden rounded-2xl bg-olive text-ivoire p-5 text-sm text-center"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section id="faq" class="py-20 sm:py-28 px-5 sm:px-8 bg-sable/20 border-t border-sable/60">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12">
+        <p class="text-xs uppercase tracking-[0.25em] text-orange font-semibold mb-2">Questions fréquentes</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-olive font-normal">FAQ</h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="group bg-ivoire rounded-2xl border border-or/40 p-5">
+          <summary class="font-serif text-2xl text-olive cursor-pointer list-none flex items-center justify-between">
+            <span>À quelle heure dois-je arriver ?</span>
+            <span class="text-fuchsia text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-olive/85 leading-relaxed">
+            La cérémonie civile débute à 14h30 au Parc des Tourelles à Saint-Chéron, puis nous nous retrouverons au Château de Vaugrigneuse pour poursuivre les festivités.
+          </p>
+        </details>
+
+        <details class="group bg-ivoire rounded-2xl border border-or/40 p-5">
+          <summary class="font-serif text-2xl text-olive cursor-pointer list-none flex items-center justify-between">
+            <span>Dois-je choisir mon menu ?</span>
+            <span class="text-fuchsia text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-olive/85 leading-relaxed">
+            Oui. Vous pourrez choisir votre entrée et votre plat directement lors de votre RSVP.
+          </p>
+        </details>
+
+        <details class="group bg-ivoire rounded-2xl border border-or/40 p-5">
+          <summary class="font-serif text-2xl text-olive cursor-pointer list-none flex items-center justify-between">
+            <span>Les enfants sont-ils les bienvenus ?</span>
+            <span class="text-fuchsia text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-olive/85 leading-relaxed">
+            Absolument ! Pour vous permettre de profiter de la cérémonie et festoyer l'esprit léger (notamment avec la présence d'un étang sur le domaine), nous prévoyons de faire appel à une nounou. Une participation sera demandée aux parents intéressés : pensez à nous l'indiquer lors de votre réponse !
+          </p>
+        </details>
+
+        <details class="group bg-ivoire rounded-2xl border border-or/40 p-5">
+          <summary class="font-serif text-2xl text-olive cursor-pointer list-none flex items-center justify-between">
+            <span>Où puis-je dormir ?</span>
+            <span class="text-fuchsia text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-olive/85 leading-relaxed">
+            Quelques gîtes et chambres d'hôtes se trouvent à proximité du château. N'hésitez pas à nous demander pour connaître les options disponibles.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-script">Saïda &amp; Deschanel</p>
-      <p class="footer-meta">5 Juin 2027 · Saint-Chéron &amp; Château de Vaugrigneuse</p>
-    </div>
+  <footer class="py-12 px-5 sm:px-8 bg-ivoire border-t border-sable text-center">
+    <img
+      src="assets/favicon_saida_deschanel.png"
+      alt="S&D"
+      class="w-12 h-12 mx-auto rounded-full object-cover border border-or/60 mb-4"
+    />
+    <p class="font-serif text-3xl text-olive">Saïda &amp; Deschanel</p>
+    <p class="text-xs uppercase tracking-[0.22em] text-corail font-semibold mt-1">
+      5 Juin 2027 • Château de Vaugrigneuse
+    </p>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Script dédié -->
+  <script src="js/script.js"></script>
 </body>
 </html>
