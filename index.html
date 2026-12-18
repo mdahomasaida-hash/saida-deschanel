@@ -1,5 +1,6 @@
-<!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+
+       <!DOCTYPE html>
+<html lang="fr" class="scroll-smooth overflow-x-clip">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -38,11 +39,11 @@
     };
   </script>
 
-  <!-- Feuille de style dédiée -->
-  <link rel="stylesheet" href="css/style.css" />
+  <!-- Feuille de style à la racine du dépôt GitHub -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 
-<body class="bg-ivoire text-olive font-sans antialiased selection:bg-corail/25 selection:text-fuchsia">
+<body class="bg-ivoire text-olive font-sans antialiased overflow-x-clip selection:bg-corail/25 selection:text-fuchsia">
 
   <!-- NAVIGATION FIXE -->
   <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 py-4">
@@ -97,61 +98,16 @@
     </div>
   </header>
 
-  <!-- 1. HERO PLEIN ÉCRAN SUR LA PHOTO DU CHÂTEAU -->
+  <!-- 1. HERO PLEIN ÉCRAN (Sans fleurs superposées + opacité renforcée) -->
   <section id="accueil" class="relative min-h-screen w-full flex items-center justify-center overflow-hidden pt-16">
-    <!-- Photo plein écran du Château -->
     <img
       src="assets/photos/chateau-vaugrigneus.png"
       alt="Château de Vaugrigneuse — Lieu de réception du mariage de Saïda et Deschanel"
       class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
     />
 
-    <!-- Voile dégradé élégant pour assurer la lisibilité -->
+    <!-- Voile d'opacité renforcé pour la lisibilité -->
     <div class="hero-overlay absolute inset-0"></div>
-
-    <!-- Formes géométriques d'angle issues du dossier formes -->
-    <img
-      src="assets/formes/05_Demi_Cercle_Fuchsia.svg"
-      alt=""
-      aria-hidden="true"
-      class="hidden sm:block pointer-events-none absolute -bottom-10 -left-10 w-44 md:w-56 opacity-85 z-10"
-    />
-    <img
-      src="assets/formes/06_Demi_Cercle_Orange.svg"
-      alt=""
-      aria-hidden="true"
-      class="hidden sm:block pointer-events-none absolute bottom-12 -left-12 w-32 md:w-40 opacity-85 z-10"
-    />
-
-    <!-- Effet floral sur le côté droit (Hibiscus & Feuillage) -->
-    <div class="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 z-10 flex flex-col items-end pr-1 sm:pr-4 select-none">
-      <div class="relative w-36 sm:w-52 md:w-64 h-64 sm:h-80 md:h-96">
-        <img
-          src="assets/feuillages/05_Palmier_Arque.jpg"
-          alt=""
-          aria-hidden="true"
-          class="absolute right-2 top-4 w-28 sm:w-40 md:w-48 h-44 sm:h-60 object-cover rounded-t-full opacity-75 mix-blend-screen"
-        />
-        <img
-          src="assets/fleurs/01_Hibiscus_fushia.png"
-          alt=""
-          aria-hidden="true"
-          class="floral-sway absolute right-1 top-10 w-24 sm:w-36 md:w-44 drop-shadow-xl"
-        />
-        <img
-          src="assets/fleurs/02_Hibiscus_Orange.png"
-          alt=""
-          aria-hidden="true"
-          class="floral-sway-delayed absolute right-8 bottom-8 w-20 sm:w-28 md:w-36 drop-shadow-lg"
-        />
-        <img
-          src="assets/feuillages/03_Feuille_Banane.png"
-          alt=""
-          aria-hidden="true"
-          class="absolute right-0 bottom-0 w-24 sm:w-32 md:w-40 opacity-90 drop-shadow-md"
-        />
-      </div>
-    </div>
 
     <!-- Contenu textuel centré sur l'image -->
     <div class="relative z-20 max-w-4xl mx-auto px-5 sm:px-8 py-12 text-center text-ivoire">
@@ -211,19 +167,20 @@
     </div>
   </section>
 
-  <!-- 2. NOTRE HISTOIRE (Photo horizontale + texte exact sans frise chronologique) -->
+  <!-- 2. NOTRE HISTOIRE (Zone beige + fleurs décoratives + ornement maîtrisé sur mobile) -->
   <section id="histoire" class="relative py-20 sm:py-28 px-5 sm:px-8 overflow-hidden">
     <img
       src="assets/ornements/04_Coin_Floral_Haut_Gauche.svg"
       alt=""
       aria-hidden="true"
-      class="pointer-events-none absolute top-6 left-4 w-24 sm:w-32 opacity-75"
+      class="pointer-events-none hidden sm:block absolute top-6 left-4 w-24 md:w-32 opacity-75"
     />
+    <!-- Ornement bas à droite : contenu dans le cadre sur mobile -->
     <img
       src="assets/ornements/05_Coin_Floral_Bas_Droit.svg"
       alt=""
       aria-hidden="true"
-      class="pointer-events-none absolute bottom-6 right-4 w-24 sm:w-32 opacity-75"
+      class="corner-ornament-br pointer-events-none absolute bottom-2 right-2 sm:bottom-6 sm:right-4 opacity-75"
     />
 
     <div class="max-w-5xl mx-auto">
@@ -235,9 +192,22 @@
         </div>
       </div>
 
-      <!-- Carte éditoriale avec photo horizontale -->
-      <div class="bg-sable/25 border border-or/40 rounded-[2rem] p-5 sm:p-8 md:p-10 shadow-sm">
-        <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border-2 border-or/60 shadow-md mb-8">
+      <!-- Bloc beige avec fleurs intégrées -->
+      <div class="relative bg-sable/30 border border-or/45 rounded-[2rem] p-5 sm:p-8 md:p-10 shadow-sm overflow-hidden">
+        <img
+          src="assets/fleurs/01_Hibiscus_fushia.png"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-4 -right-4 w-24 sm:w-32 opacity-85 rotate-12"
+        />
+        <img
+          src="assets/fleurs/03_Hibiscus_Corail.png"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none absolute -bottom-4 -left-4 w-20 sm:w-28 opacity-80 -rotate-12"
+        />
+
+        <div class="relative z-10 w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border-2 border-or/60 shadow-md mb-8">
           <img
             src="assets/photos/photo_saida_deschanel.jpg"
             alt="Saïda et Deschanel"
@@ -245,7 +215,7 @@
           />
         </div>
 
-        <div class="max-w-3xl mx-auto text-center space-y-5 text-base sm:text-lg leading-relaxed text-olive/95">
+        <div class="relative z-10 max-w-3xl mx-auto text-center space-y-5 text-base sm:text-lg leading-relaxed text-olive/95">
           <p>
             En 2010, nos chemins se croisent sur les bancs de l'école. À l'époque, personne n'aurait parié que cette rencontre nous mènerait jusqu'ici… et nous non plus ! Il faudra attendre une dizaine d'années pour que notre histoire commence . Depuis, nous avançons ensemble, avec une belle famille que nous construisons jour après jour.
           </p>
@@ -257,9 +227,22 @@
     </div>
   </section>
 
-  <!-- 3. PROGRAMME DE LA JOURNÉE (6 étapes avec arches colorées) -->
-  <section id="programme" class="relative py-20 sm:py-28 px-5 sm:px-8 bg-sable/20 border-y border-sable/60 overflow-hidden">
-    <div class="max-w-6xl mx-auto">
+  <!-- 3. PROGRAMME DE LA JOURNÉE (Pictos du dossier assets/pictos) -->
+  <section id="programme" class="relative py-20 sm:py-28 px-5 sm:px-8 bg-sable/25 border-y border-sable/60 overflow-hidden">
+    <img
+      src="assets/fleurs/02_Hibiscus_Orange.png"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none hidden sm:block absolute top-8 right-6 w-28 opacity-75 rotate-6"
+    />
+    <img
+      src="assets/feuillages/03_Feuille_Banane.png"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none hidden sm:block absolute bottom-6 left-4 w-32 opacity-70 -rotate-12"
+    />
+
+    <div class="relative z-10 max-w-6xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-16">
         <p class="text-xs uppercase tracking-[0.25em] text-orange font-semibold mb-2">Le Programme</p>
         <h2 class="font-serif text-4xl sm:text-6xl text-olive font-normal">Le déroulé du 5 juin 2027</h2>
@@ -283,8 +266,8 @@
               Le grand moment est arrivé ! Retrouvons-nous pour le passage officiel devant le maire et le début des festivités.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2 text-xs text-olive/75">
-            <img src="assets/pictos/10_Date.jpg" alt="" aria-hidden="true" class="w-6 h-6 rounded-full object-cover" />
+          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2.5 text-xs text-olive/80">
+            <img src="assets/pictos/10_Date.jpg" alt="Picto cérémonie" class="w-8 h-8 rounded-full object-cover border border-or/40" />
             <span>14h00 • Mairie de Saint-Chéron</span>
           </div>
         </article>
@@ -303,8 +286,8 @@
               Rejoignez-nous dans le parc du château pour une cérémonie intime, entourée de nos proches, de rires et de quelques larmes de joie.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2 text-xs text-olive/75">
-            <img src="assets/fleurs/01_Hibiscus_fushia.png" alt="" aria-hidden="true" class="w-6 h-6 object-contain" />
+          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2.5 text-xs text-olive/80">
+            <img src="assets/pictos/12_Contact.jpg" alt="Picto émotion" class="w-8 h-8 rounded-full object-cover border border-or/40" />
             <span>15h30 • Château de Vaugrigneuse</span>
           </div>
         </article>
@@ -323,13 +306,13 @@
               Un moment pour immortaliser cette journée ensemble ! Sortez vos plus beaux sourires pour les photos de groupe et de famille.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2 text-xs text-olive/75">
-            <img src="assets/fleurs/03_Hibiscus_Corail.png" alt="" aria-hidden="true" class="w-6 h-6 object-contain" />
+          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2.5 text-xs text-olive/80">
+            <img src="assets/pictos/06_Transport.jpg" alt="Picto souvenirs" class="w-8 h-8 rounded-full object-cover border border-or/40" />
             <span>16h30 • Château de Vaugrigneuse</span>
           </div>
         </article>
 
-        <!-- Étape 4 : Le Toast (texte exact demandé) -->
+        <!-- Étape 4 -->
         <article class="arch-card bg-ivoire rounded-t-[130px] rounded-b-3xl p-7 pt-10 text-center border border-or/45 shadow-sm flex flex-col justify-between">
           <div>
             <span class="inline-block px-3.5 py-1 rounded-full bg-orange/15 text-orange text-[11px] font-semibold uppercase tracking-widest mb-3">
@@ -343,8 +326,8 @@
               Place aux rafraîchissements, aux bulles et aux bouchées gourmandes pour célébrer nos premiers pas de mariés.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2 text-xs text-olive/75">
-            <img src="assets/pictos/02_Cocktail.jpg" alt="" aria-hidden="true" class="w-6 h-6 rounded-full object-cover" />
+          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2.5 text-xs text-olive/80">
+            <img src="assets/pictos/02_Cocktail.jpg" alt="Picto cocktail" class="w-8 h-8 rounded-full object-cover border border-or/40" />
             <span>17h00 • Château de Vaugrigneuse</span>
           </div>
         </article>
@@ -363,8 +346,8 @@
               Passez à table pour partager un délicieux dîner fait de partage, de surprises et de convivialité.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2 text-xs text-olive/75">
-            <img src="assets/pictos/03_Diner.jpg" alt="" aria-hidden="true" class="w-6 h-6 rounded-full object-cover" />
+          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2.5 text-xs text-olive/80">
+            <img src="assets/pictos/03_Diner.jpg" alt="Picto dîner" class="w-8 h-8 rounded-full object-cover border border-or/40" />
             <span>19h30 • Château de Vaugrigneuse</span>
           </div>
         </article>
@@ -383,8 +366,8 @@
               Ouverture du bal et piste de danse enflammée ! Sortez vos meilleures chaussures pour faire la fête jusqu'au bout de la nuit.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2 text-xs text-olive/75">
-            <img src="assets/pictos/04_Soiree_Danse.jpg" alt="" aria-hidden="true" class="w-6 h-6 rounded-full object-cover" />
+          <div class="mt-6 pt-4 border-t border-sable/60 flex items-center justify-center gap-2.5 text-xs text-olive/80">
+            <img src="assets/pictos/04_Soiree_Danse.jpg" alt="Picto soirée dansante" class="w-8 h-8 rounded-full object-cover border border-or/40" />
             <span>22h00 • Château de Vaugrigneuse</span>
           </div>
         </article>
@@ -392,8 +375,8 @@
     </div>
   </section>
 
-  <!-- 4. HÉBERGEMENTS (Carrousel avec liens Google Maps) -->
-  <section id="logement" class="py-20 sm:py-28 px-5 sm:px-8">
+  <!-- 4. HÉBERGEMENTS (Blocs beige + fleurs discrètes) -->
+  <section id="logement" class="relative py-20 sm:py-28 px-5 sm:px-8 overflow-hidden">
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
@@ -424,8 +407,9 @@
       </div>
 
       <div id="lodging-track" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="lodging-card bg-sable/20 border border-or/40 rounded-3xl p-6 flex flex-col justify-between">
-          <div>
+        <div class="lodging-card relative overflow-hidden bg-sable/30 border border-or/45 rounded-3xl p-6 flex flex-col justify-between">
+          <img src="assets/fleurs/03_Hibiscus_Corail.png" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-3 -right-3 w-16 opacity-65" />
+          <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
               <span class="text-xs uppercase tracking-widest text-orange font-semibold">Angervilliers</span>
               <img src="assets/pictos/05_Hebergement..jpg" alt="" aria-hidden="true" class="w-8 h-8 rounded-full object-cover" />
@@ -437,14 +421,15 @@
             href="https://www.google.com/maps/search/?api=1&query=21+Avenue+de+la+Jousserie,+91470+Angervilliers"
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail text-xs uppercase tracking-wider font-semibold transition-colors"
+            class="relative z-10 mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail text-xs uppercase tracking-wider font-semibold transition-colors"
           >
             Voir sur Google Maps
           </a>
         </div>
 
-        <div class="lodging-card bg-sable/20 border border-or/40 rounded-3xl p-6 flex flex-col justify-between">
-          <div>
+        <div class="lodging-card relative overflow-hidden bg-sable/30 border border-or/45 rounded-3xl p-6 flex flex-col justify-between">
+          <img src="assets/fleurs/01_Hibiscus_fushia.png" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-3 -right-3 w-16 opacity-65" />
+          <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
               <span class="text-xs uppercase tracking-widest text-orange font-semibold">Forges-les-Bains</span>
               <img src="assets/pictos/05_Hebergement..jpg" alt="" aria-hidden="true" class="w-8 h-8 rounded-full object-cover" />
@@ -456,14 +441,15 @@
             href="https://www.google.com/maps/search/?api=1&query=13+Rue+d%27Adelaiau,+91470+Forges-les-Bains"
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail text-xs uppercase tracking-wider font-semibold transition-colors"
+            class="relative z-10 mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail text-xs uppercase tracking-wider font-semibold transition-colors"
           >
             Voir sur Google Maps
           </a>
         </div>
 
-        <div class="lodging-card bg-sable/20 border border-or/40 rounded-3xl p-6 flex flex-col justify-between">
-          <div>
+        <div class="lodging-card relative overflow-hidden bg-sable/30 border border-or/45 rounded-3xl p-6 flex flex-col justify-between">
+          <img src="assets/fleurs/02_Hibiscus_Orange.png" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-3 -right-3 w-16 opacity-65" />
+          <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
               <span class="text-xs uppercase tracking-widest text-orange font-semibold">Le Val-Saint-Germain</span>
               <img src="assets/pictos/05_Hebergement..jpg" alt="" aria-hidden="true" class="w-8 h-8 rounded-full object-cover" />
@@ -475,14 +461,15 @@
             href="https://www.google.com/maps/search/?api=1&query=1+Route+de+Vaugrigneuse,+91530+Le+Val-Saint-Germain"
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail text-xs uppercase tracking-wider font-semibold transition-colors"
+            class="relative z-10 mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail text-xs uppercase tracking-wider font-semibold transition-colors"
           >
             Voir sur Google Maps
           </a>
         </div>
 
-        <div class="lodging-card bg-sable/20 border border-or/40 rounded-3xl p-6 flex flex-col justify-between">
-          <div>
+        <div class="lodging-card relative overflow-hidden bg-sable/30 border border-or/45 rounded-3xl p-6 flex flex-col justify-between">
+          <img src="assets/fleurs/03_Hibiscus_Corail.png" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-3 -right-3 w-16 opacity-65" />
+          <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
               <span class="text-xs uppercase tracking-widest text-orange font-semibold">À proximité</span>
               <img src="assets/pictos/05_Hebergement..jpg" alt="" aria-hidden="true" class="w-8 h-8 rounded-full object-cover" />
@@ -494,7 +481,7 @@
             href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x47e42d09ea0bf557:0x8e949229ec1e40ca?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail text-xs uppercase tracking-wider font-semibold transition-colors"
+            class="relative z-10 mt-6 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-fuchsia text-ivoire hover:bg-corail text-xs uppercase tracking-wider font-semibold transition-colors"
           >
             Voir sur Google Maps
           </a>
@@ -537,8 +524,8 @@
     </div>
   </section>
 
-  <!-- 6. FORMULAIRE RSVP INTERACTIF -->
-  <section id="rsvp" class="py-20 sm:py-28 px-5 sm:px-8">
+  <!-- 6. FORMULAIRE RSVP INTERACTIF (Bloc beige + fleurs discrètes) -->
+  <section id="rsvp" class="relative py-20 sm:py-28 px-5 sm:px-8 overflow-hidden">
     <div class="max-w-3xl mx-auto">
       <div class="text-center mb-10">
         <p class="text-xs uppercase tracking-[0.25em] text-fuchsia font-semibold mb-2">Réponse souhaitée</p>
@@ -548,8 +535,21 @@
         </p>
       </div>
 
-      <form id="rsvp-form" class="bg-sable/25 border border-or/45 rounded-[2rem] p-6 sm:p-10 shadow-sm space-y-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <form id="rsvp-form" class="relative overflow-hidden bg-sable/30 border border-or/45 rounded-[2rem] p-6 sm:p-10 shadow-sm space-y-6">
+        <img
+          src="assets/fleurs/01_Hibiscus_fushia.png"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-5 -right-5 w-24 sm:w-28 opacity-75 rotate-12"
+        />
+        <img
+          src="assets/fleurs/02_Hibiscus_Orange.png"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none absolute -bottom-5 -left-5 w-20 sm:w-24 opacity-70 -rotate-12"
+        />
+
+        <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label for="guest-name" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
               Nom &amp; Prénom *
@@ -578,7 +578,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label for="guest-attendance" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
               Présence *
@@ -609,7 +609,7 @@
           </div>
         </div>
 
-        <div>
+        <div class="relative z-10">
           <label for="guest-nanny" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
             Enfants / Garde avec nounou (participation demandée aux parents intéressés)
           </label>
@@ -624,7 +624,7 @@
           </select>
         </div>
 
-        <div>
+        <div class="relative z-10">
           <label for="guest-notes" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
             Allergies, régimes alimentaires ou petit mot pour les mariés
           </label>
@@ -639,12 +639,12 @@
 
         <button
           type="submit"
-          class="w-full py-4 rounded-full bg-fuchsia hover:bg-corail text-ivoire text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold shadow-md transition-colors"
+          class="relative z-10 w-full py-4 rounded-full bg-fuchsia hover:bg-corail text-ivoire text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold shadow-md transition-colors"
         >
           Envoyer ma réponse
         </button>
 
-        <div id="rsvp-confirmation" class="hidden rounded-2xl bg-olive text-ivoire p-5 text-sm text-center"></div>
+        <div id="rsvp-confirmation" class="relative z-10 hidden rounded-2xl bg-olive text-ivoire p-5 text-sm text-center"></div>
       </form>
     </div>
   </section>
@@ -714,7 +714,7 @@
     </p>
   </footer>
 
-  <!-- Script dédié -->
-  <script src="js/script.js"></script>
+  <!-- Script à la racine du dépôt GitHub -->
+  <script src="script.js"></script>
 </body>
 </html>
