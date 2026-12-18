@@ -3,17 +3,28 @@
 .hero-overlay {
   background: linear-gradient(
     to bottom,
-    rgba(31, 38, 10, 0.42) 0%,
-    rgba(63, 77, 10, 0.56) 55%,
-    rgba(25, 29, 9, 0.72) 100%
+    rgba(22, 27, 8, 0.56) 0%,
+    rgba(45, 55, 8, 0.68) 55%,
+    rgba(18, 22, 6, 0.82) 100%
   );
 }
 
 .countdown-box {
-  background: rgba(247, 241, 231, 0.14);
+  background: rgba(247, 241, 231, 0.16);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(233, 189, 145, 0.45);
+  border: 1px solid rgba(233, 189, 145, 0.5);
+}
+
+.corner-ornament-br {
+  width: 72px;
+  max-width: 22vw;
+}
+
+@media (min-width: 640px) {
+  .corner-ornament-br {
+    width: 128px;
+  }
 }
 
 .arch-card {
@@ -23,23 +34,4 @@
 .arch-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 18px 35px -12px rgba(63, 77, 10, 0.18);
-}
-
-@keyframes floralSway {
-  0%, 100% {
-    transform: rotate(-2deg) translateY(0px);
-  }
-  50% {
-    transform: rotate(3deg) translateY(-5px);
-  }
-}
-
-.floral-sway {
-  transform-origin: right center;
-  animation: floralSway 7s ease-in-out infinite;
-}
-
-.floral-sway-delayed {
-  transform-origin: right center;
-  animation: floralSway 9s ease-in-out 1.5s infinite;
 }
