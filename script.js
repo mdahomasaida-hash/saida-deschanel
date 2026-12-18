@@ -99,7 +99,14 @@ if (lodgingTrack && prevLodgingBtn && nextLodgingBtn) {
   });
 }
 
-// 4. GESTION DU FORMULAIRE RSVP
+// 4. REPLI PROPRE SI UN PICTO OU UNE FLEUR N'EST PAS ENCORE PRÉSENTE
+document.querySelectorAll('img').forEach((img) => {
+  img.addEventListener('error', () => {
+    img.style.display = 'none';
+  });
+});
+
+// 5. GESTION DU FORMULAIRE RSVP
 const rsvpForm = document.getElementById('rsvp-form');
 const rsvpConfirmation = document.getElementById('rsvp-confirmation');
 
