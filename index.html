@@ -177,10 +177,12 @@
     />
     <!-- Ornement bas à droite : contenu dans le cadre sur mobile -->
     <img
+      <img
       src="assets/ornements/05_Coin_Floral_Bas_Droit.svg"
       alt=""
       aria-hidden="true"
-      class="corner-ornament-br pointer-events-none absolute bottom-2 right-2 sm:bottom-6 sm:right-4 opacity-75"
+      class="corner-ornament-br pointer-events-none absolute bottom-2 right-2 sm:bottom-6 sm:right-4 opacity-75 scale-x-[-1]"
+    />
     />
 
     <div class="max-w-5xl mx-auto">
@@ -549,92 +551,143 @@
           class="pointer-events-none absolute -bottom-5 -left-5 w-20 sm:w-24 opacity-70 -rotate-12"
         />
 
+        <!-- Q1 & Q2 -->
         <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label for="guest-name" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
-              Nom &amp; Prénom *
+              Q1 — Votre nom et prénom *
             </label>
             <input
               id="guest-name"
               name="guestName"
               type="text"
               required
-              placeholder="Ex. Camille Dupont"
+              placeholder="Ex : Camille Martin"
               class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
             />
           </div>
           <div>
-            <label for="guest-email" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
-              Adresse e-mail *
+            <label for="guest-phone" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+              Q2 — Votre numéro de téléphone *
             </label>
             <input
-              id="guest-email"
-              name="guestEmail"
-              type="email"
+              id="guest-phone"
+              name="guestPhone"
+              type="tel"
               required
-              placeholder="camille@exemple.fr"
+              placeholder="06 12 34 56 78"
               class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
             />
           </div>
         </div>
 
-        <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label for="guest-attendance" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
-              Présence *
-            </label>
-            <select
-              id="guest-attendance"
-              name="attendance"
-              required
-              class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
-            >
-              <option value="oui">Oui, avec grand plaisir !</option>
-              <option value="non">Malheureusement, nous ne pourrons pas venir</option>
-            </select>
-          </div>
-          <div>
-            <label for="guest-count" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
-              Viendrez-vous accompagné ? 
-            </label>
-            <input
-              id="guest-count"
-              name="guestsCount"
-              type="number"
-              min="1"
-              max="10"
-              value="2"
-              class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
-            />
-          </div>
-        </div>
-
+        <!-- Q3 -->
         <div class="relative z-10">
-          <label for="guest-nanny" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
-            Enfants / Garde avec nounou (participation demandée aux parents intéressés)
+          <label for="guest-attendance" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+            Q3 — Serez-vous des nôtres le 5 juin ? *
           </label>
           <select
-            id="guest-nanny"
-            name="nanny"
+            id="guest-attendance"
+            name="attendance"
+            required
             class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
           >
-            <option value="non-concerne">Non concerné(e)</option>
-            <option value="oui-nounou">Oui, je souhaite réserver la garde avec nounou</option>
-            <option value="sans-nounou">Enfant(s) présent(s) sans service nounou</option>
+            <option value="oui">Oui, avec grand plaisir !</option>
+            <option value="non">Non, malheureusement je ne pourrai pas venir</option>
           </select>
         </div>
 
-        <div class="relative z-10">
-          <label for="guest-notes" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
-            Allergies, régimes alimentaires ou petit mot pour les mariés
+        <!-- Q4 (affichée si Oui à Q3) -->
+        <div id="block-q4" class="relative z-10">
+          <label for="guest-plusone" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+            Q4 — Viendrez-vous accompagné(e) ? *
           </label>
-          <textarea
-            id="guest-notes"
-            name="notes"
-            rows="4"
-            placeholder="Précisez ici vos régimes spéciaux ou un message..."
+          <select
+            id="guest-plusone"
+            name="plusOne"
             class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
-          ></textarea>
+          >
+            <option value="non">Non, je viens en solo</option>
+            <option value="oui">Oui, nous serons deux</option>
+          </select>
+        </div>
+
+        <!-- Q5 & Q6 — Invité 1 (affichées si Oui à Q3) -->
+        <div id="block-menu-1" class="relative z-10 rounded-2xl bg-ivoire/70 border border-or/35 p-5 space-y-4">
+          <p class="font-serif text-xl text-fuchsia font-semibold">Votre menu</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="starter-1" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+                Q5 — Choisissez votre entrée *
+              </label>
+              <select
+                id="starter-1"
+                name="starter1"
+                class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
+              >
+                <option value="Ceviche de dorade">Ceviche de dorade</option>
+                <option value="Foie gras">Foie gras</option>
+              </select>
+            </div>
+            <div>
+              <label for="main-1" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+                Q6 — Choisissez votre plat *
+              </label>
+              <select
+                id="main-1"
+                name="main1"
+                class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
+              >
+                <option value="Filet de rouget">Filet de rouget</option>
+                <option value="Souris d'agneau">Souris d'agneau</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q5 & Q6 — Invité 2 (affichées si Oui à Q3 ET Oui à Q4) -->
+        <div id="block-menu-2" class="relative z-10 hidden rounded-2xl bg-ivoire/70 border border-or/35 p-5 space-y-4">
+          <p class="font-serif text-xl text-fuchsia font-semibold">Menu de votre accompagnant(e)</p>
+          <div>
+            <label for="guest2-name" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+              Son nom et prénom (optionnel)
+            </label>
+            <input
+              id="guest2-name"
+              name="guest2Name"
+              type="text"
+              placeholder="Ex : Thomas Bernard"
+              class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
+            />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="starter-2" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+                Q5 — Son entrée *
+              </label>
+              <select
+                id="starter-2"
+                name="starter2"
+                class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
+              >
+                <option value="Ceviche de dorade">Ceviche de dorade</option>
+                <option value="Foie gras">Foie gras</option>
+              </select>
+            </div>
+            <div>
+              <label for="main-2" class="block text-xs uppercase tracking-wider font-semibold text-olive mb-2">
+                Q6 — Son plat *
+              </label>
+              <select
+                id="main-2"
+                name="main2"
+                class="w-full rounded-xl bg-ivoire border border-or/50 px-4 py-3 text-sm text-olive focus:outline-none focus:border-fuchsia"
+              >
+                <option value="Filet de rouget">Filet de rouget</option>
+                <option value="Souris d'agneau">Souris d'agneau</option>
+              </select>
+            </div>
+          </div>
         </div>
 
         <button
@@ -646,9 +699,7 @@
 
         <div id="rsvp-confirmation" class="relative z-10 hidden rounded-2xl bg-olive text-ivoire p-5 text-sm text-center"></div>
       </form>
-    </div>
-  </section>
-
+             
   <!-- 7. FAQ -->
   <section id="faq" class="py-20 sm:py-28 px-5 sm:px-8 bg-sable/20 border-t border-sable/60">
     <div class="max-w-3xl mx-auto">
