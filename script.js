@@ -98,6 +98,47 @@ if (lodgingTrack && prevLodgingBtn && nextLodgingBtn) {
     lodgingTrack.prepend(lodgingTrack.lastElementChild);
   });
 }
+// 5. GESTION DYNAMIQUE DU FORMULAIRE RSVP (Q1 à Q6)
+const rsvpForm = document.getElementById('rsvp-form');
+const rsvpConfirmation = document.getElementById('rsvp-confirmation');
+const attendanceSelect = document.getElementById('guest-attendance');
+const plusOneSelect = document.getElementById('guest-plusone');
+const blockQ4 = document.getElementById('block-q4');
+const blockMenu1 = document.getElementById('block-menu-1');
+const blockMenu2 = document.getElementById('block-menu-2');
+
+function updateRsvpVisibility() {
+  if (!attendanceSelect || !plusOneSelect) return;
+  const isAttending = attendanceSelect.value === 'oui';
+  const hasPlusOne = plusOneSelect.value === 'oui';
+
+  if (blockQ4) blockQ4.classList.toggle('hidden', !isAttending);
+  if (blockMenu1) blockMenu1.classList.toggle('hidden', !isAttending);
+  if (blockMenu2) blockMenu2.classList.toggle('hidden', !(isAttending && hasPlusOne));
+}
+
+if (attendanceSelect && plusOneSelect) {
+  attendanceSelect.addEventListener('change', updateRsvpVisibility);
+  plusOneSelect.addEventListener('change', updateRsvpVisibility);
+  updateRsvpVisibility();
+}
+
+if (rsvpForm && rsvpConfirmation) {
+  rsvpForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const formData = new FormData(rsvpForm);
+    const name = formData.get('guestName') || 'Invité';
+    const isAttending = formData.get('attendance') === 'oui';
+    const statusText = isAttending ? 'confirmé votre présence' : 'indiqué votre absence';
+
+    rsvpConfirmation.classList.remove('hidden');
+    rsvpConfirmation.innerHTML = `
+      Merci <strong>${name}</strong> ! Votre réponse a bien été enregistrée (vous avez <strong>${statusText}</strong>).
+    `;
+    rsvpForm.reset();
+    updateRsvpVisibility();
+  });
+}
 
 // 4. REPLI PROPRE SI UN PICTO OU UNE FLEUR N'EST PAS ENCORE PRÉSENTE
 document.querySelectorAll('img').forEach((img) => {
@@ -106,22 +147,6 @@ document.querySelectorAll('img').forEach((img) => {
   });
 });
 
-// 5. GESTION DU FORMULAIRE RSVP
-const rsvpForm = document.getElementById('rsvp-form');
-const rsvpConfirmation = document.getElementById('rsvp-confirmation');
 
-if (rsvpForm && rsvpConfirmation) {
-  rsvpForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const formData = new FormData(rsvpForm);
-    const name = formData.get('guestName') || 'Invité';
-    const attendance = formData.get('attendance') === 'oui' ? 'confirmé votre présence' : 'indiqué votre absence';
-
-    rsvpConfirmation.classList.remove('hidden');
-    rsvpConfirmation.innerHTML = `
-      Merci <strong>${name}</strong> ! Votre réponse a bien été enregistrée (vous avez <strong>${attendance}</strong>).
-      Pour collecter automatiquement les réponses en ligne sur GitHub Pages, vous pouvez connecter ce formulaire à un service gratuit comme <strong>Formspree</strong> ou <strong>Google Apps Script</strong>.
-    `;
-    rsvpForm.reset();
   });
 }
