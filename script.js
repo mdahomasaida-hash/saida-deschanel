@@ -98,6 +98,14 @@ if (lodgingTrack && prevLodgingBtn && nextLodgingBtn) {
     lodgingTrack.prepend(lodgingTrack.lastElementChild);
   });
 }
+
+// 4. REPLI PROPRE SI UN PICTO OU UNE FLEUR N'EST PAS ENCORE PRÉSENTE
+document.querySelectorAll('img').forEach((img) => {
+  img.addEventListener('error', () => {
+    img.style.display = 'none';
+  });
+});
+
 // 5. GESTION DYNAMIQUE DU FORMULAIRE RSVP (Q1 à Q6)
 const rsvpForm = document.getElementById('rsvp-form');
 const rsvpConfirmation = document.getElementById('rsvp-confirmation');
@@ -134,19 +142,9 @@ if (rsvpForm && rsvpConfirmation) {
     rsvpConfirmation.classList.remove('hidden');
     rsvpConfirmation.innerHTML = `
       Merci <strong>${name}</strong> ! Votre réponse a bien été enregistrée (vous avez <strong>${statusText}</strong>).
+      Pour collecter automatiquement les réponses en ligne sur GitHub Pages, vous pouvez connecter ce formulaire à un service gratuit comme <strong>Formspree</strong> ou <strong>Google Apps Script</strong>.
     `;
     rsvpForm.reset();
     updateRsvpVisibility();
-  });
-}
-
-// 4. REPLI PROPRE SI UN PICTO OU UNE FLEUR N'EST PAS ENCORE PRÉSENTE
-document.querySelectorAll('img').forEach((img) => {
-  img.addEventListener('error', () => {
-    img.style.display = 'none';
-  });
-});
-
-
   });
 }
