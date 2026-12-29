@@ -16,13 +16,13 @@
   border: 1px solid rgba(233, 189, 145, 0.5);
 }
 
-.corner-ornament-br {
+.corner-ornament-bl {
   width: 72px;
   max-width: 22vw;
 }
 
 @media (min-width: 640px) {
-  .corner-ornament-br {
+  .corner-ornament-bl {
     width: 128px;
   }
 }
