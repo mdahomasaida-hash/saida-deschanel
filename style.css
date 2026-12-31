@@ -19,12 +19,14 @@
 .corner-ornament-br {
   width: 72px;
   max-width: 22vw;
+  transform: scaleX(-1);
 }
 
 @media (min-width: 640px) {
   .corner-ornament-br {
     width: 128px;
   }
+}
 }
 
 .arch-card {
