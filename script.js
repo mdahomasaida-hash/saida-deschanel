@@ -106,7 +106,9 @@ document.querySelectorAll('img').forEach((img) => {
   });
 });
 
-// 5. GESTION DYNAMIQUE DU FORMULAIRE RSVP (Q1 à Q6)
+// 5. GESTION DYNAMIQUE DU FORMULAIRE RSVP (Q1 à Q6) + GOOGLE SHEETS
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzhLxxDSiqGVuAi1V85I5f029LXKJeDcpbD1cUwne4mouqaT9PZfVKtgz5osiEs1ll35A/exec';
+
 const rsvpForm = document.getElementById('rsvp-form');
 const rsvpConfirmation = document.getElementById('rsvp-confirmation');
 const attendanceSelect = document.getElementById('guest-attendance');
@@ -132,19 +134,52 @@ if (attendanceSelect && plusOneSelect) {
 }
 
 if (rsvpForm && rsvpConfirmation) {
-  rsvpForm.addEventListener('submit', (e) => {
+  rsvpForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const formData = new FormData(rsvpForm);
-    const name = formData.get('guestName') || 'Invité';
     const isAttending = formData.get('attendance') === 'oui';
-    const statusText = isAttending ? 'confirmé votre présence' : 'indiqué votre absence';
+    const hasPlusOne = isAttending && formData.get('plusOne') === 'oui';
 
-    rsvpConfirmation.classList.remove('hidden');
-    rsvpConfirmation.innerHTML = `
-      Merci <strong>${name}</strong> ! Votre réponse a bien été enregistrée (vous avez <strong>${statusText}</strong>).
-      Pour collecter automatiquement les réponses en ligne sur GitHub Pages, vous pouvez connecter ce formulaire à un service gratuit comme <strong>Formspree</strong> ou <strong>Google Apps Script</strong>.
-    `;
-    rsvpForm.reset();
-    updateRsvpVisibility();
+    const payload = {
+      guestName: formData.get('guestName') || '',
+      guestPhone: formData.get('guestPhone') || '',
+      attendance: formData.get('attendance') || '',
+      plusOne: isAttending ? (formData.get('plusOne') || 'non') : 'non',
+      starter1: isAttending ? (formData.get('starter1') || '') : '',
+      main1: isAttending ? (formData.get('main1') || '') : '',
+      guest2Name: hasPlusOne ? (formData.get('guest2Name') || '') : '',
+      starter2: hasPlusOne ? (formData.get('starter2') || '') : '',
+      main2: hasPlusOne ? (formData.get('main2') || '') : ''
+    };
+
+    const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Envoi en cours...';
+    }
+
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      const name = payload.guestName || 'Invité';
+      const statusText = isAttending ? 'confirmé votre présence' : 'indiqué votre absence';
+      rsvpConfirmation.classList.remove('hidden');
+      rsvpConfirmation.innerHTML = `Merci <strong>${name}</strong> ! Votre réponse (${statusText}) a bien été enregistrée.`;
+      rsvpForm.reset();
+      updateRsvpVisibility();
+    } catch (err) {
+      rsvpConfirmation.classList.remove('hidden');
+      rsvpConfirmation.innerHTML = "L'envoi n'a pas pu aboutir. Merci de réessayer dans quelques instants.";
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Envoyer ma réponse';
+      }
+    }
   });
 }
